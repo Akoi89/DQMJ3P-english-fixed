@@ -3082,3 +3082,40 @@ recompressed executable differs over a longer stretch. Shipped files:
 
 fresh_decrypt_v221.log: both patches rebuild both CIAs from a fresh Batch CIA 3DS Decryptor decrypt as well as
 from the project's own dump (fresh base .cci c0155719e72a6bea, fresh update .cia d388976f85411ce7), and all four outputs equal the wanted hashes.
+
+## Seventy-fourth build, 2026-12-12: cartridge dumps, Kaleidocats (v2.22)
+
+The base patch takes a dump built from a cartridge now. Three players asked for it (Discord 2026-09-30, Reddit
+2026-11-01 and 2026-12-11). From v2.4 to v2.21 the base xdelta was encoded against a copy of my source with only
+0..0x4000 randomised (the NCSD header, where the decryptor's card seed lives), so xdelta copied every later header
+byte from my dump. A cartridge-built dump differs in more of the header than that: on a test copy with only
+0x4000..0x4A00 randomised the v2.21 patch failed with "target window checksum mismatch"
+(SCOPE_CARTRIDGE_ROUTE_20261211.md). build_xdelta_cardsafe.py encodes against a copy with five areas randomised, the
+same recipe as my Rocket Slime 3 card-safe patch: the NCSD header 0..0x4000; partition 0's NCCH header, exheader and
+access descriptor 0x4000+0xA00; the ExeFS header 0x6E00+0x200; the ExeFS icon 0x487600+14016; the manual
+partition's NCCH header 0x5ECC4000+0x200. The target is the v2.21 base CIA, unchanged.
+
+Proof (cardsafe_v222/RESULT.md, prove_v222.log, fresh_decrypt_v222.log): the real source, a copy with all five
+areas randomised, the same copy with 32 MiB appended, and a fresh Batch CIA 3DS Decryptor decrypt all give the base
+CIA in the table; a copy with one RomFS byte flipped fails, as it should. A cartridge owner (Specter_Six) ran
+tools/DQMJ3P_source_check.ps1 on a GodMode9 Build CIA cartridge dump decrypted with Batch CIA 3DS Decryptor and got
+VERDICT: MATCH: every 64 MiB chunk of the file, with the five areas zeroed, equals my eShop source. Nobody has applied
+the patch to a cartridge dump and installed the result yet.
+
+round89.py: Scout-Q #11's hint said "4 Prism Pussies" in four labels of A01_00.mes (MSG_SCOUTQ_11_01,
+MSG_SCOUTQ_11_NOTCLEAR and their GB_ variants). MK0131 (Japanese マーブルン) has been Kaleidocat since v2.5 (round 57);
+the line reads "4 Kaleidocats" now, two letters shorter. Reported on Discord by isanthraxbayad. It runs on the
+update tree only, so the base CIA stays the file the card-safe patch targets: the update carries its own
+Script/Field/Event/A01_00.mes, and the base's two copies keep the old text. patchversion.py has VERSION 2.22 for the
+update's title pill and a new BASE_VERSION 2.21 for the base's corner line, so title_menu.arc doesn't change either.
+rebuild_v222.log: base 13,955 of 13,955 files identical to v2.21; update 126 of 127, the one difference A01_00.mes.
+Written 4 labels, rerun 0, tested on copies first.
+
+The pack (pack_v222_upd.sh, update only): codepatch.py applies the same 174 words plus 1 already present; the
+patched code md5 is 76c168d729cabdf5dff75c02e328fb03, two bytes from v2.21 (the version digit in the two pill
+words). The update xdelta is built the same tolerant way as since v2.4 (build_xdelta_v222_upd.py). Shipped files:
+
+- DQMJ3P-base-fixed-0.1.0.cia: 1,596,032,000 bytes, sha256 526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436 (same as v2.21)
+- DQMJ3P-update-fixed-3.4.0.cia: 21,427,200 bytes, sha256 f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31
+- patches/DQMJ3P-base-fixed-0.1.0.xdelta: 13,622,738 bytes, sha256 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8
+- patches/DQMJ3P-update-fixed-3.4.0.xdelta: 4,960,229 bytes, sha256 b429d11739ccf8bff08ab38a7905944ee5239c835f6ca6324265f161478c734a

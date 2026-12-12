@@ -15,13 +15,15 @@ Two xdelta patches that produce the two CIAs from the Japanese game. The CIAs ar
 | File | Size | SHA-256 |
 |---|---:|---|
 | `DQMJ3P-base-fixed-0.1.0.cia` | 1,596,032,000 | 526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436 |
-| `DQMJ3P-update-fixed-3.4.0.cia` | 21,427,200 | 5c1f39991fd3aa4bce7e2605214b5960fc3784d93961e11c76759fbae5d76974 |
-| `patches/DQMJ3P-base-fixed-0.1.0.xdelta` | 13,623,736 | 5ff6591a84e56722e577532801776e1a79d847c91577b188b783171995972b74 |
-| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 4,960,393 | 6e77da022944e13df20a3056a6f6e19954e4081fbab76b2a311d34f4f0e386b1 |
+| `DQMJ3P-update-fixed-3.4.0.cia` | 21,427,200 | f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31 |
+| `patches/DQMJ3P-base-fixed-0.1.0.xdelta` | 13,622,738 | 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8 |
+| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 4,960,229 | b429d11739ccf8bff08ab38a7905944ee5239c835f6ca6324265f161478c734a |
 
 Install **both CIAs**, the base first and then the update. The update carries the Ver.1.3 content and the executable, including the keyboard fix; the base carries the rest of the game's data. With only one of them installed you get a mix of old and new text.
 
 **Back up your save before updating from an older build.** Installing a new build over the old one keeps your save, so there's no need to delete the game first, and deleting it in FBI or the Home Menu can take the save with it. On a 3DS, Checkpoint or JKSM makes the backup. In Azahar or Citra, right click the game, pick Open Save Data Location, and copy that folder somewhere safe.
+
+**Coming from v2.21?** The v2.22 base patch makes exactly the same base CIA as v2.21 (same SHA-256), so only the update needs redoing and reinstalling.
 
 ## Applying the patches
 
@@ -29,6 +31,11 @@ Install **both CIAs**, the base first and then the update. The update carries th
 > - With GodMode9, dump each title to CIA with **no decrypt and no trim**, copy them to your computer, and decrypt there. Where GodMode9 offers **Build CIA (legit)** and **Build CIA (standard)**, pick **legit**: standard decrypts while it builds.
 > - GodMode9's own decrypt hands you a file of the **right size** that isn't the same bytes, and the patch will refuse it. A size matching the table is **not** proof the file is right.
 > - That has now caught several people. Nearly every "target window checksum mismatch" report has turned out to be this.
+
+**Dumping from a cartridge?** Since v2.22 the base patch takes that too. There's no installed title to dump, so use GodMode9's "Build CIA" on the cartridge, copy that CIA to your PC and decrypt it with Batch CIA 3DS Decryptor like any other. Patch the `.cci` it gives you as usual; if it comes out bigger than 1,591,599,104 bytes, patch it anyway, since the base patch ignores extra data at the end. Use that CIA, not the raw `.3ds` cartridge image, which nobody has tried.
+- The update still comes from your console. If the cartridge game's title menu says "Ver.1.3" in the box above Continue, it's installed: dump it as above (Build CIA, legit) and decrypt it on the PC. If it doesn't, the console has to download the update first.
+- The English game installs as its own copy next to the cartridge, and the cartridge itself stays Japanese, so play the installed one. Your cartridge save stays on the cartridge; Checkpoint can back it up and restore it to the installed copy, though I haven't tried that.
+- A cartridge owner checked their dump against the file this patch was built from, and it matched outside the header bytes the patch ignores. Nobody has installed and played a cartridge-built copy yet, so a report is welcome.
 
 Decrypt both with Batch CIA 3DS Decryptor, which gives you a `.cci` for the game and a `.cia` for the update. Feed those straight to xdelta. Don't rebuild, trim or re-pack them first. **Check the source sizes before decrypting**, since a wrong file can only fail at the end of a long decrypt:
 
@@ -67,16 +74,23 @@ Never done this before, or something already went wrong? Start again from here. 
 8. If it stops with a checksum mismatch, go back to **how you dumped**. They must be encrypted dumps decrypted on the PC, not decrypted or trimmed by GodMode9. Check the source sizes above too.
 9. You should now have `DQMJ3P-base-fixed-0.1.0.cia` and `DQMJ3P-update-fixed-3.4.0.cia`. Copy both to your SD card.
 10. Open FBI on your 3DS (you have it if you followed the usual modding guide), go to SD, and install **the base first, then the update**.
-11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.21" (the update patch) and the bottom right corner says "base EN 2.21" (the base patch). No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. The two numbers should match. Builds before v2.12 show neither.
+11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.22" (the update patch) and the bottom right corner says "base EN 2.21" (the base patch, which v2.22 didn't change). No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. Builds before v2.12 show neither.
 
 Thanks to oho, who wrote these steps out on Discord.
 
 ### Why it usually goes wrong
 
-- **The base is the file people get wrong.** If yours isn't 1,591,612,416 bytes it's a repack, a cartridge dump, or a build with the update already merged in, and no patch can bridge that. There is only one correct Japanese base.
+- **The base is the file people get wrong.** If yours isn't 1,591,612,416 bytes it's a repack or a build with the update already merged in, and no patch can bridge that. There is only one correct Japanese base. A cartridge dump made as described in "Dumping from a cartridge?" works since v2.22; I haven't seen the size of a cartridge-built `.cia` myself, so if yours came from a cartridge and the size is off, run the checker below before giving up.
 - **Your decrypted files won't have the same SHA-256 as mine, and that's fine.** The decryptor writes random bytes into everything it makes (a card seed in the `.cci`, ticket bytes in the update `.cia`), and dumps from different places carry different tickets. Since v2.4 the patches don't depend on any of that. v2.3 and earlier did, which is why the update patch failed for some people.
 - **Which build of the decryptor you use makes no difference.** Its `.cci` is a 16 KiB header followed by the CIA's two contents back to back with no padding, and both sizes are recorded inside the CIA, so the same `.cia` always comes out the same length whatever tool you run.
-- **Don't force a mismatch with `-n`.** That builds a CIA with the wrong bytes in it. Both patches were proven to give exactly the CIAs in the table from a fresh decrypt and from copies whose header bytes (card seed, certificates, ticket, TMD) were overwritten with random data, so a mismatch means the source is wrong.
+- **Don't force a mismatch with `-n`.** That builds a CIA with the wrong bytes in it. Both patches were proven to give exactly the CIAs in the table from a fresh decrypt and from copies whose header bytes (card seed, certificates, ticket, TMD) were overwritten with random data, and the base patch also from copies with the header areas a cartridge dump changes overwritten the same way, so a mismatch means the source is wrong.
+- **Not sure your base dump is right?** `tools/DQMJ3P_source_check.ps1` in the GitHub repo reads your decrypted `.cci` and ends with VERDICT: MATCH, or says which part of the file differs. It doesn't change or send anything. Put it next to the `.cci`, click the folder's address bar in Explorer, type powershell and press Enter, and run:
+
+  ```
+  powershell -ExecutionPolicy Bypass -File .\DQMJ3P_source_check.ps1 .\game-decrypted.cci
+  ```
+
+  Right clicking the script and picking Run with PowerShell can close the window straight away, because Windows asks first whether to allow scripts. The command above skips that question for this one run.
 - **Yes, the base patch turns a `.cci` into a `.cia`.** That's deliberate: the decryptor produces a `.cci` for game titles, and a `.cia` is what installs.
 - **Finding the right dump:** in most filenames it's `ドラゴンクエストモンスターズ - Joker 3 PROFESSIONAL`, product code CTR-P-BDQJ. The game's banner writes that on two lines; the hyphen is just how dump tools flatten the line break.
 

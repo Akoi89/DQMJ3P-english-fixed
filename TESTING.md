@@ -25,7 +25,7 @@ I'd much rather read the same report twice than miss one.
 
 | Check | Where | Looking for |
 |---|---|---|
-| The version stamps | the title menu, after Press Start | the box above Continue says "EN 2.21" and the bottom right corner "base EN 2.21" (each build shows its own number). An older update shows "Ver.1.3" instead; an older base shows no corner line |
+| The version stamps | the title menu, after Press Start | the box above Continue says "EN 2.22" and the bottom right corner "base EN 2.21" (v2.22 kept the v2.21 base, so its corner still reads 2.21). An older update shows "Ver.1.3" instead; an older base shows no corner line |
 | The title menu's top bar | the title menu, after Press Start | the bar at the top of the menu is a patterned plate behind white lettering with a dark outline ("DQM Joker 3 PROFESSIONAL"), with no dark specks above or around the letters. Seen on screen in v2.20 |
 | The new game warning | Title screen, then Start from the beginning, and read the warning | all three lines are on the screen. Before v2.8 it was one long line and the end of it was off the edge |
 
@@ -138,6 +138,7 @@ Open the Library from the menu (bottom-left icon of the grid).
 | A rescued Rainbow Fromage | Free any Rainbow Fromage from a Stealth Box and read what they say | no line is cut in the middle of a word and nothing is drawn below the message window |
 | A hidden chest by the Icy Monolith | the Grim Tundra, the hidden chest next to the Icy Monolith warp, the one holding Memoirs of a Witch | "Inside the Stealth Box, / you found Memoirs of a Witch!" and no crash. Before v2.17 the game crashed partway through the name. Two players confirmed on Discord that v2.17 opens it with no crash, and the Darkiron Bastille chest too |
 | Scout-Q #4 | hand in a Boreal Serpent for Scout-Q mission 4 | "You've brought a Boreal Serpent." and "Boreal Serpents have the "Mega Body" trait". Before v2.18 both said Snow Dragon. Not yet seen on screen |
+| Scout-Q #11 | take on Scout-Q mission 11, or report back before finishing it | the hint says "you can get Purrgatroyd when you synthesize 4 Kaleidocats". Before v2.22 it said "4 Prism Pussies". Not yet seen on screen |
 | The Broken monster souls | the bag, once you have one | "Evil Slime's Soul", "Evil Chimaera's Soul", "Evil King Squid's Soul", "Evil Liege Lizard's Soul", "Evil Prism Peacock's Soul", each whole in its row. Before v2.18 they were "Δ ... Heart" and "Δ Slime's Soul". Not yet seen on screen |
 
 ## StreetPass and network
