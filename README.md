@@ -34,7 +34,7 @@ Install **both CIAs**, the base first and then the update. The update carries th
 
 **Dumping from a cartridge?** That works too. There's no installed title to dump, so use GodMode9's "Build CIA" on the cartridge, copy that CIA to your PC and decrypt it with Batch CIA 3DS Decryptor like any other. Patch the `.cci` it gives you as usual; if it comes out bigger than 1,591,599,104 bytes, patch it anyway, since the base patch ignores extra data at the end. Use that CIA, not the raw `.3ds` cartridge image, which nobody has tried.
 - The update still comes from your console. If the cartridge game's title menu says "Ver.1.3" in the box above Continue, it's installed: dump it as above (Build CIA, legit) and decrypt it on the PC. If it doesn't, the console has to download the update first.
-- The English game installs as its own copy next to the cartridge, so play that one. The cartridge itself isn't patched, but the two share one update, so once the English update is in, starting the cartridge gives you a jumble of Japanese and English menus with text running over itself. I've only seen that in an emulator. Your cartridge save stays on the cartridge; Checkpoint can back it up and restore it to the installed copy, though I haven't tried that.
+- The English game installs as its own copy next to the cartridge, so play that one, or [set up Luma to play the cartridge itself](#playing-on-the-cartridge-itself-luma). Without that, the two share one update, so once the English update is in, starting the cartridge gives you a jumble of Japanese and English menus with text running over itself. I've only seen that in an emulator. Your cartridge save stays on the cartridge; Checkpoint can back it up and restore it to the installed copy, though I haven't tried that.
 - A cartridge owner's dump came out at exactly the sizes in the table below, matched the file this patch was built from, and patched and installed fine, with v2.21 as well as v2.22. Nobody has reported a long play on one yet, so a report is welcome.
 
 Decrypt both with Batch CIA 3DS Decryptor, which gives you a `.cci` for the game and a `.cia` for the update. Feed those straight to xdelta. Don't rebuild, trim or re-pack them first. **Check the source sizes before decrypting**, since a wrong file can only fail at the end of a long decrypt:
@@ -124,6 +124,37 @@ Dumping doesn't change: pull both titles off the 3DS with GodMode9 as **encrypte
 8. Copy both to the SD card, open FBI, install the base first and then the update.
 
 Fair warning on step 4: these patches were built and checked on Windows. The size in step 5 is what tells you whether it worked. If rom-converto won't give you a `.cci` of the right length, both Windows tools run under Wine, and that's the same code path everyone else uses.
+
+## Playing on the cartridge itself (Luma)
+
+The patches give you an English copy that installs next to the cartridge. If you'd rather play the cartridge, a script can build a folder that Luma3DS reads from your SD card, and the cartridge shows up in English. Nothing gets written to the cartridge.
+
+One tester has played it this way on a real cartridge: their old save loaded, and the status screen, the Standby menu and the town dialogue were English with nothing overlapping. Battles and saving haven't been reported yet, so if you try them, tell me how it goes.
+
+**You need**
+
+- Your cartridge and a 3DS with Luma3DS.
+- The two patched CIAs on a Windows PC, made as described above.
+- The English Ver.1.3 update (`DQMJ3P-update-fixed-3.4.0.cia`, v2.22) installed on the 3DS. Without a Ver.1.3 update this folder just gives you a black screen.
+
+**Steps**
+
+1. Back up your cartridge save with Checkpoint. Do this first.
+2. Download `DQMJ3P_luma_pack.ps1` from the [latest release](https://github.com/Akoi89/DQMJ3P-english-fixed/releases/latest) (it's also in `tools/`) and put it in the folder with your two patched CIAs.
+3. Open that folder, click the address bar, type `powershell` and press Enter. Then run the line below. Don't right click the script and pick "Run with PowerShell", which can close straight away without doing anything.
+
+   ```
+   powershell -ExecutionPolicy Bypass -File .\DQMJ3P_luma_pack.ps1
+   ```
+
+   It should end with "DONE: 524 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
+4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation for example, rename it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
+5. With the 3DS off, hold SELECT and power on. In the Luma menu turn on "Enable game patching", then save and continue.
+6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.22" in the box above Continue.
+
+**To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. If a later release changes the patches, delete the folder and build it again with that release's script, or you'll keep seeing the old text.
+
+Please don't share the `DQMJ3P_luma` folder. It's made of game files. The script itself holds none: it reads your two CIAs, checks them against the hashes above, and copies out what the translation changed, plus the patch's own changes to the game's code.
 
 ## What's fixed
 

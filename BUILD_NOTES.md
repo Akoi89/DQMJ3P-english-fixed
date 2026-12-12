@@ -3126,3 +3126,22 @@ words). The update xdelta is built the same tolerant way as since v2.4 (build_xd
 - DQMJ3P-update-fixed-3.4.0.cia: 21,427,200 bytes, sha256 f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31
 - patches/DQMJ3P-base-fixed-0.1.0.xdelta: 13,622,738 bytes, sha256 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8
 - patches/DQMJ3P-update-fixed-3.4.0.xdelta: 4,960,229 bytes, sha256 b429d11739ccf8bff08ab38a7905944ee5239c835f6ca6324265f161478c734a
+
+## Luma on the cartridge, 2026-12-12 (no new build)
+
+`tools/DQMJ3P_luma_pack.ps1` builds `/luma/titles/00040000001ACB00/` from the v2.22 CIAs. Luma's game patching loads
+that folder for the base title ID, including while the update's executable is running.
+
+- `romfs/`: 524 files, 23,725,216 bytes, the paths the translation changed in either title. 500 are copied from the
+  base CIA and 24 from the update CIA (18 of those differ from the base's copy of the same path). The base's duplicate
+  `data/Field` script copies are left out.
+- `code.ips`: 127 records, 696 bytes, the 174 words `codepatch.py` changes in the update's executable. It's built into
+  the script, since the base CIA doesn't hold that executable.
+- The script checks the size and SHA-256 of both CIAs, reads their RomFS directly, hashes every file after writing it
+  and compares the result with the tested set. A run that fails partway renames its output folder.
+- Run on the shipped CIAs: 525 files, no differences from the folder I tested.
+- Tested in AzaharPlus on the Japanese base with the English update and with the Japanese Ver.1.3 update. With no
+  update it black screens. A tester then ran the script and played it on a real cartridge (Luma v13.3.3): Continue
+  loaded their old save, and the status screen, Standby menu and town dialogue were English. Not reported: battles,
+  saving to the cartridge, long play.
+- The script has the v2.22 hashes and file digest built in, so a later build needs it regenerated and uploaded again.

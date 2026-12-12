@@ -19,7 +19,7 @@ A rebuild of the 2021 English fan translation (3DS, Ver.1.3) with its mistakes f
 
 Newest first.
 
-- **v2.22** - the base patch now ignores the header bytes where a game dumped from a cartridge could differ from the download. A cartridge dump turned out to match the download and patch fine with v2.21 already, so this is a safeguard. Scout-Q #11's hint names Kaleidocats instead of the 2021 "Prism Pussies". The base patch makes the same base file as v2.21, so coming from v2.21 only the update needs redoing; the executable changed only in the title menu's version number.
+- **v2.22** - the base patch now ignores the header bytes where a game dumped from a cartridge could differ from the download. A cartridge dump turned out to match the download and patch fine with v2.21 already, so this is a safeguard. Scout-Q #11's hint names Kaleidocats instead of the 2021 "Prism Pussies". The base patch makes the same base file as v2.21, so coming from v2.21 only the update needs redoing; the executable changed only in the title menu's version number. Later the same day I added a script for playing on the cartridge itself through Luma; the patches didn't change.
 - **v2.21** - the second monster's name in the Quick Fusion Filters list shows whole now. It used to stop after ten letters, so Emperor Slime read "Emperor Sl" and Metal Slime read "Metal Slim". One very long monster name is a little shorter in the monster list so it fits that row. Both patches need redoing, and the executable changed.
 - **v2.20** - one late-game monster's name is back to the 2021 wording. A player asked why I had changed it in v2.5 while the other monsters in its family kept their puns, and one line of dialogue showed the clash. A second monster in that family had its name cut off partway in battle; it fights under a shorter name now and keeps the full one in the Library. I also redrew a few banners and tags that had been left damaged where the Japanese lettering was wiped out: the title menu's top bar, the Network Coin "BRONZE", the race warning banners, the "SUDDEN EVENT" banner, the Grand Prix "1st" and "RANKED!!" tags and the Size and Set pills.
 - **v2.19** - boss names fit in battle. The game shows only the first 11 letters of a monster's name there, and the full titles I gave the bosses in v2.5 were longer, so the reported one read "Bundold, th" and others "Cunning Kin" or "Psaro the M". The main boss fights now use a short name (Bundold, Zoma, Death Psaro, Emp Windeo and so on), and most of those bosses keep the full title in the Library. The queen is spelled Freshia everywhere.
@@ -63,6 +63,8 @@ Newest first.
 - Online content (the Wi-Fi Square shop, download monsters and events, StreetPass and SpotPass exclusives, the transfers) is outside this patch. [Anthony's plugin](https://github.com/Anthcny144/DQMJ3P-unobtainable-content) restores it. Every address it uses still holds the stock instructions in this build, so the two should coexist, but they haven't been run together.
 
 ## Files
+
+`DQMJ3P_luma_pack.ps1` (on the release page and in `tools/`) builds a Luma folder from your two patched CIAs, so the cartridge itself can be played in English. The steps are in `README.md`.
 
 Two xdelta patches, one for the Japanese base and one for the Japanese Ver.1.3 update. They apply to the decrypted Japanese retail files, from a download or a cartridge, and produce the two CIAs you install. Sizes, hashes, the source files expected and the exact commands are in `README.md`. Install the base first, then the update; both are needed.
 
