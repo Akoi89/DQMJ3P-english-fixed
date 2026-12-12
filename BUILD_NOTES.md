@@ -3142,6 +3142,10 @@ that folder for the base title ID, including while the update's executable is ru
 - Run on the shipped CIAs: 525 files, no differences from the folder I tested.
 - Tested in AzaharPlus on the Japanese base with the English update and with the Japanese Ver.1.3 update. With no
   update it black screens. A tester then ran the script and played it on a real cartridge (Luma v13.3.3): Continue
-  loaded their old save, and the status screen, Standby menu and town dialogue were English. Not reported: battles,
-  saving to the cartridge, long play.
+  loaded their old save, and the status screen, Standby menu and town dialogue were English. Later the same day,
+  with the installed English copy deleted in FBI (Titles, the SD entry), they fought a wild battle (four Robber Ra,
+  the command menu English, nothing overlapping) and saved on the cartridge; after a power cycle Continue loaded
+  that save (Fallen City). The party names on the Continue screen read "Af", "Dr", "Be", most likely names
+  stored when those monsters were scouted under an English patch before v2.6, whose keyboard pre-filled two
+  letters. Not reported: long play.
 - The script has the v2.22 hashes and file digest built in, so a later build needs it regenerated and uploaded again.

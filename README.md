@@ -129,7 +129,7 @@ Fair warning on step 4: these patches were built and checked on Windows. The siz
 
 The patches give you an English copy that installs next to the cartridge. If you'd rather play the cartridge, a script can build a folder that Luma3DS reads from your SD card, and the cartridge shows up in English. Nothing gets written to the cartridge.
 
-One tester has played it this way on a real cartridge: their old save loaded, and the status screen, the Standby menu and the town dialogue were English with nothing overlapping. Battles and saving haven't been reported yet, so if you try them, tell me how it goes.
+One tester has played it this way on a real cartridge, with the installed English copy deleted: their old save loaded, the status screen, the Standby menu, the town dialogue and a battle were English with nothing overlapping, and a save made on the cartridge loaded again after switching the 3DS off and on. Nobody has reported a long play yet, so if you try one, tell me how it goes.
 
 **You need**
 
