@@ -3102,6 +3102,13 @@ tools/DQMJ3P_source_check.ps1 on a GodMode9 Build CIA cartridge dump decrypted w
 VERDICT: MATCH: every 64 MiB chunk of the file, with the five areas zeroed, equals my eShop source. Nobody has applied
 the patch to a cartridge dump and installed the result yet.
 
+Correction, same day after release: the v2.21 failure above was measured only on the synthetic copy. Specter_Six's
+real cartridge dump (GodMode9 Build CIA, 1,591,612,416 bytes; decrypted .cci 1,591,599,104 bytes, both the exact
+digital sizes) went through the v2.21 base patch, installed and launched with the right stamps (their report,
+2026-12-12 Reddit DM; not played yet, not hashed by me). So a cartridge Build CIA matches the download in the
+bytes the old patch copied, and v2.22's card-safe encoding is a safeguard, not a fix for a failure anyone hit.
+README, RELEASE_NOTES and both v2.22 release bodies were corrected in place; the v2.22 zip keeps the first wording.
+
 round89.py: Scout-Q #11's hint said "4 Prism Pussies" in four labels of A01_00.mes (MSG_SCOUTQ_11_01,
 MSG_SCOUTQ_11_NOTCLEAR and their GB_ variants). MK0131 (Japanese マーブルン) has been Kaleidocat since v2.5 (round 57);
 the line reads "4 Kaleidocats" now, two letters shorter. Reported on Discord by isanthraxbayad. It runs on the
