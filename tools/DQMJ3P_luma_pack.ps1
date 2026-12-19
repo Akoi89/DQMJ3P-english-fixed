@@ -573,7 +573,10 @@ B data/Script/Field/Event/Z04_03/Z04_03.mes
 B data/Script/Field/Event/Z99_00/Z99_00.mes
 '@
 
-$Here = $PSScriptRoot
+# Written to run on Windows PowerShell 2.0 (Windows 7) and later: no -shl, no Get-FileHash,
+# no $PSScriptRoot, no generic collections, no public Dispose() on hash objects, no Rename-Item -LiteralPath.
+$Here = $null
+if ($MyInvocation.MyCommand.Path) { $Here = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Here) { $Here = (Get-Location).ProviderPath }
 
 function Stop-Script {
@@ -609,23 +612,26 @@ function Find-Input {
 
 function Get-FileSha {
     param([string]$P)
-    return (Get-FileHash -LiteralPath $P -Algorithm SHA256).Hash.ToLower()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $fs = [System.IO.File]::OpenRead($P)
+    try { $d = $sha.ComputeHash($fs) } finally { $fs.Close(); $sha.Clear() }
+    return [BitConverter]::ToString($d).Replace('-', '').ToLower()
 }
 
 function Get-BytesSha {
     param([byte[]]$Bytes)
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    try { $d = $sha.ComputeHash($Bytes) } finally { $sha.Dispose() }
+    try { $d = $sha.ComputeHash($Bytes) } finally { $sha.Clear() }
     return [BitConverter]::ToString($d).Replace('-', '').ToLower()
 }
 
 function Read-Bytes {
     param([System.IO.FileStream]$S, [long]$Off, [long]$Count)
-    $buf = New-Object byte[] $Count
+    $buf = New-Object byte[] ([int]$Count)
     [void]$S.Seek($Off, [System.IO.SeekOrigin]::Begin)
     $got = 0
     while ($got -lt $Count) {
-        $n = $S.Read($buf, $got, $Count - $got)
+        $n = $S.Read($buf, $got, [int]($Count - $got))
         if ($n -le 0) { throw "Unexpected end of file in $($S.Name)" }
         $got += $n
     }
@@ -649,7 +655,8 @@ function Get-RomFsIndex {
     $ivfc = Read-Bytes $S $romfs 0x60
     if ([System.Text.Encoding]::ASCII.GetString($ivfc, 0, 4) -ne 'IVFC') { throw "No RomFS found in $($S.Name)" }
     $master = [BitConverter]::ToUInt32($ivfc, 8)
-    $block = [long]1 -shl [BitConverter]::ToInt32($ivfc, 0x4C)
+    $block = [long]1
+    for ($i = [BitConverter]::ToInt32($ivfc, 0x4C); $i -gt 0; $i--) { $block = $block * 2 }
     $l3 = $romfs + [long]([Math]::Floor((0x60 + $master + $block - 1) / $block) * $block)
     $hdr = Read-Bytes $S $l3 0x28
     if ([BitConverter]::ToUInt32($hdr, 0) -ne 0x28) { throw "Unexpected RomFS layout in $($S.Name)" }
@@ -658,7 +665,7 @@ function Get-RomFsIndex {
     $data = $l3 + [BitConverter]::ToUInt32($hdr, 0x24)
 
     $utf16 = [System.Text.Encoding]::Unicode
-    $index = New-Object 'System.Collections.Generic.Dictionary[string,long[]]' ([System.StringComparer]::Ordinal)
+    $index = New-Object System.Collections.Hashtable -ArgumentList ([System.StringComparer]::Ordinal)
     $stack = New-Object System.Collections.Stack
     $stack.Push(@([long]0, ''))
     $none = [BitConverter]::ToUInt32([byte[]](255, 255, 255, 255), 0)
@@ -741,7 +748,7 @@ try {
             [void]$manifest.Append((Get-BytesSha $back) + '  ' + $path + "`n")
         }
     } finally {
-        foreach ($s in $streams.Values) { $s.Dispose() }
+        foreach ($s in $streams.Values) { $s.Close() }
     }
 
     $ipsPath = Join-Path $title 'code.ips'
@@ -763,7 +770,7 @@ try {
     if ($Created -and (Test-Path -LiteralPath $Created)) {
         $bad = 'luma_FAILED_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
         try {
-            Rename-Item -LiteralPath $Created -NewName $bad
+            [System.IO.Directory]::Move($Created, (Join-Path (Split-Path -Parent $Created) $bad))
             $msg += "`nThe unfinished folder was renamed to $bad. Do not copy it to the SD card."
         } catch {
             $msg += "`nDo not copy $Created to the SD card. It is unfinished: delete it."

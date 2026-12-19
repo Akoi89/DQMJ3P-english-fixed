@@ -2,7 +2,7 @@
 # base .cci against the file the card-safe xdelta patch was built from. The header areas that differ
 # between a digital dump and a cartridge dump are zeroed in memory before hashing, so they are ignored.
 # Usage: powershell -ExecutionPolicy Bypass -File DQMJ3P_source_check.ps1 "path\to\decrypted.cci"
-# Or right-click it, Run with PowerShell, and drag the .cci into the window when it asks.
+# Or run it without a file name and drag the .cci into the window when it asks.
 param([Parameter(Position = 0)][string]$Path)
 $Asked = $false
 if (-not $Path) {
@@ -98,7 +98,7 @@ $Segs = @(
 function Get-Sha256Hex {
     param([byte[]]$Buf, [int]$Start, [int]$Count)
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    try { $d = $sha.ComputeHash($Buf, $Start, $Count) } finally { $sha.Dispose() }
+    try { $d = $sha.ComputeHash($Buf, $Start, $Count) } finally { $sha.Clear() }
     return (-join ($d | ForEach-Object { $_.ToString("x2") }))
 }
 
