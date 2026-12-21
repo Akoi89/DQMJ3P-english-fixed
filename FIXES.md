@@ -36,6 +36,7 @@ Every item, skill, trait and action description, monster trivia entry, title des
 - **Species is not family.** Monsters sort into nine families and many species. The status screen, the Reactor, the Library and the fusion panel mixed the two up, including a rule screen that said it restricts entry by species when it restricts by family. Sixteen labels now say whichever one the Japanese says.
 - **Places and things with more than one name.** The "Phantom Gate" is the Demon Realm Gate, Madame Rummy had "Madam Deodora" over her dialogue box, and "Point Zero" is Ground Zero. The setting is "Break World" everywhere, SPD is AGI, "Technology Reflect" is ART Reflect, "Wisdom Ward" is Dumb Ward, JOKER is Wildcard, the battle tactic has one name on its menu and its own panel (it was "Psyche Up" on one and "Tension Gather" on the other), "Max HP" and "Max MP" are written the same way in the status list and item help as in the battle log, "Memorable Match-Ups" is Battle Memories, "bookstore" is the Book Shop, "Frame of Mind" is Fighting Spirit, Present Code, G-Cup, Network Coins and Wi-Fi Square are settled, and SpotPass and StreetPass are spelled Nintendo's way. Names the dialogue spelled two ways match the tables (Nochoro, Tiko, Lenate, Theresa, Mt. Elpis, Don Mole, Darkiron Bastille and more), and the Bastille's remodeling machine, named nine ways, has the two names the Japanese gives it.
 - **One wording for one line.** Where the same Japanese line had ended up with two different English wordings and nobody was speaking to excuse the difference, it reads one way now: 168 short interface strings, monster names and system lines, plus 28 lines of narration and examine text.
+- **"any more", capitals and apostrophes.** The King's Mini Medal question and the accessory trade's "can't carry" line said "anymore" where they mean "any more" ("did you bring me any more Mini Medals?"). "Yggdrasil Dew" and "Sizz Ward SP Book" are capitalised like their neighbours, and "Don't have", "Don't Select Traits" and "Don't Select Skill" have their apostrophe. The Mini Medal line was reported by GoblinGuide.
 
 ## Text that didn't fit its box
 
@@ -53,6 +54,10 @@ The game doesn't word wrap and doesn't shrink text. A line wider than its box is
 - **The fusion guide's menu.** Its last option, "Ultra Reincarnation Fusion Revision", was wider than the row it sits in. The options say "Super Synthesis" and "Super Synthesis+" now, the names the pages they open already use.
 - **Help and tutorial lines.** A StreetPass help line, a disc keyword help line, the shortcut help, a Slime race tutorial line, the battle speed tutorial and two fusion screen lines were wider than anything the Japanese puts in those windows. Their words are re-broken to fit, with nothing reworded.
 - **A letter too wide.** A few item and trait names were just wider than their box, so the last letter could be lost. They're shorter now.
+- **The fusion result line.** "Fusing the ... with the ... created the ..." split the word "the" across two lines ("created th", then "e") when the soul and the Darkonium both had long names. It breaks before "created" now. Reported by GoblinGuide.
+- **Lines that print a name or an item.** Seven more lines could split a word across lines with the longest name that can go in, and break where they fit now: the Book Shop line where you hand over a book, the shop owner and butcher lines where you hand over an item, the Zoom List line for the Fiery Volcano and the Resistance base, Chiu looking at your Gome-chan, the Djinn giving you a seed, and the green Rainbow Fromage's exchange.
+- **Skill-set names in the top-screen list.** "Essence Extractor Dance" and "Combustive Rending Arts" wrapped onto a second row. They are "Extractor Dance" and "Combustive Rending" there and in the help lists that mention them.
+- **Learned and not learned.** A skill book's monster rows said "Forget" and "Remember" where the Japanese says not learned and learned; they read "Unlearned" and "Learned" now.
 
 ## Names cut short
 
@@ -87,7 +92,7 @@ The Japanese gives its characters their own way of talking, and the 2021 English
 
 - 41 item names carried a stray space at the end from the 2021 patch, so a line that printed one put two spaces after it (`Fusing the Δ Chimaera's Heart  with the`). The space is gone.
 - The name-entry keyboard opens on the Latin "Aa" tab instead of hiragana, and its kanji page, where the 2021 patch had left English words like "Round" and "Breath" on the keys, is restored.
-- The title menu shows the version of each patch: the box above Continue reads "EN 2.22" from the update, and a line in the bottom corner reads "base EN 2.21" from the base (v2.22 kept the v2.21 base). No corner line means the base patch didn't install (older builds of this patch show neither).
+- The title menu shows the version of each patch: the box above Continue reads "EN 2.23" from the update, and a line in the bottom corner reads "base EN 2.21" from the base (v2.22 and v2.23 kept the v2.21 base). No corner line means the base patch didn't install (older builds of this patch show neither).
 - The boss-fight forfeit button says "Give up" rather than "Defeat All", which read as an order to win the fight.
 - A monster's Library entry with more fusion recipes than it shows says "etc." under them again, and bestiary habitats read "Fiery Volcano etc." instead of "as Fiery Volcano".
 - The red Rainbow Fromage's menu listed the Yellow trader's rewards and then handed over something else. It lists its own now.

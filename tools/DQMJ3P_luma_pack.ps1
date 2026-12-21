@@ -1,5 +1,5 @@
 # DQMJ3P_luma_pack.ps1 - Builds the Luma folder that shows the Japanese cartridge of
-# Dragon Quest Monsters: Joker 3 Professional in English, from the two patched v2.22 CIAs you made.
+# Dragon Quest Monsters: Joker 3 Professional in English, from the two patched v2.23 CIAs you made.
 # It only reads the CIAs. It writes one new folder and changes nothing else.
 # Usage: put it next to the two CIAs, then
 #   powershell -ExecutionPolicy Bypass -File .\DQMJ3P_luma_pack.ps1
@@ -15,12 +15,12 @@ $BaseName = 'DQMJ3P-base-fixed-0.1.0.cia'
 $BaseSize = [long]1596032000
 $BaseSha = '526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436'
 $UpdName = 'DQMJ3P-update-fixed-3.4.0.cia'
-$UpdSize = [long]21427200
-$UpdSha = 'f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31'
-$OldUpdSha = '5c1f39991fd3aa4bce7e2605214b5960fc3784d93961e11c76759fbae5d76974'
-$FileCount = 524
-$ManifestSha = 'b999e601e12a32b664c81c172e68eeb7a62bfdbb4d7618d0787fae55225dfec5'
-$IpsSha = '7f5f9c6a3260d3e0746a6c7de47e22b5b59c5c0cd711b244b59c7ab6a94c074a'
+$UpdSize = [long]21693440
+$UpdSha = 'd3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96'
+$OldUpdSha = @('5c1f39991fd3aa4bce7e2605214b5960fc3784d93961e11c76759fbae5d76974', 'f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31')
+$FileCount = 528
+$ManifestSha = 'b3746380b57e43885c4cfb3a27198aecf7ca2bcc0ba7cf8064b86de1f8068314'
+$IpsSha = '15bfad0d86dd7a651bef9637b35aa8f263de21b1994bf990f3960874001d979f'
 $TitleId = '00040000001ACB00'
 
 # my patched words for the update executable
@@ -32,8 +32,8 @@ EvogAASA0E3iEvpgAAgoEKDjMACN4hL6cAAEMBCN4hL6fAAEgNCN4hMJgAAESNBN4hMJtAAEIBCg4xMJ
 4hMUFAAEbNBN4hMUUAAEIHCg4xMUlAAESACN4hMUqAAESCCN4hMUvAAEHyCg4xMU0AAEaCCN4hMU4AAEbNCN4hMX3AAEgNBN4hMY
 AAAEIICg4xMYCAAEEBCgAxMYfAAEHyCg4xMYkAAEcCCN4hMYoAAEgNCN4hMY0AAEUNBN4hMZGAAEIBCg4xMbOAAEUNCN4hMbsAAE
 UNCN4hMcfAAEUNCN4hMckAAEUNCN4hX0AAAEb95N4hX0eAAEIBCg4xX5EAAEb96N4hcb5AAERNBN4hccVAAEIBCg4xcczAAEIBCg
-4xcdBAAERNCN4hkgeAAEDBCg4xk5YAAEDBCg4x0o7AAEAPAg4x0p0AAQRQBOACAAMgAuADIAMgAAAB+Z5AAEWNBN4h+aMAAEWNCN
-4h+aXAAEIBCg4x+a3AAEWNCN4iNQDAAEAPAg4yNQ8AAQRQBOACAAMgAuADIAMgAAAChbuAAERNBN4ihdzAAEIBCg4yheGAAERNCN
+4xcdBAAERNCN4hkgeAAEDBCg4xk5YAAEDBCg4x0o7AAEAPAg4x0p0AAQRQBOACAAMgAuADIAMwAAAB+Z5AAEWNBN4h+aMAAEWNCN
+4h+aXAAEIBCg4x+a3AAEWNCN4iNQDAAEAPAg4yNQ8AAQRQBOACAAMgAuADIAMwAAAChbuAAERNBN4ihdzAAEIBCg4yheGAAERNCN
 4ihecAAEQNBN4ihe+AAEIBCg4yhfKAAEQNCN4ihfbAAERNBN4ihhZAAEIBCg4yhhrAAERNCN4ihhvAAERNCN4ivQ0AAEiNBN4ivR
 xAAIIBCg40gAjeIr0dQABEgQjeIr0nwABIjQjeIr6IQABHTQTeIr6VwACCAQoOM0AI3iK+lwAAQ0EI3iK+noAAR00I3iK+oQAAR0
 0I3iLBL4AASE0E3iLBOMAAggEKDjRACN4iwTmAAERDCN4iwU3AAEhNCN4iwVFAAEQNBN4iwVfAAEIBCg4ywVtAAEQNCN4i3ojAAE
@@ -508,7 +508,9 @@ B data/Script/Field/Event/D02_32/D02_32.mes
 B data/Script/Field/Event/D02_33/D02_33.mes
 B data/Script/Field/Event/D02_34/D02_34.mes
 B data/Script/Field/Event/D02_35/D02_35.mes
-B data/Script/Field/Event/D02_36/D02_36.mes
+U data/Script/Field/Event/D02_36/D02_36.bin
+U data/Script/Field/Event/D02_36/D02_36.mes
+U data/Script/Field/Event/D02_36/D02_36.nut
 B data/Script/Field/Event/E00_00/E00_00.mes
 B data/Script/Field/Event/E00_01/E00_01.mes
 U data/Script/Field/Event/EventCommon.mes
@@ -518,7 +520,9 @@ B data/Script/Field/Event/G02_00/G02_00.mes
 B data/Script/Field/Event/G02_01/G02_01.mes
 B data/Script/Field/Event/G03_00/G03_00.mes
 B data/Script/Field/Event/H00_00/H00_00.mes
-B data/Script/Field/Event/H01_00/H01_00.mes
+U data/Script/Field/Event/H01_00/H01_00.bin
+U data/Script/Field/Event/H01_00/H01_00.mes
+U data/Script/Field/Event/H01_00/H01_00.nut
 B data/Script/Field/Event/H02_00/H02_00.mes
 B data/Script/Field/Event/H03_00/H03_00.mes
 B data/Script/Field/Event/I00_00/I00_00.mes
@@ -693,7 +697,7 @@ function Get-RomFsIndex {
 
 $Created = $null
 try {
-    Write-Host "DQMJ3P Luma folder builder (v2.22)"
+    Write-Host "DQMJ3P Luma folder builder (v2.23)"
     $Base = Find-Input $Base $BaseName 'base'
     $Update = Find-Input $Update $UpdName 'update'
     if (-not $Out) { $Out = Join-Path $Here 'DQMJ3P_luma' }
@@ -706,13 +710,13 @@ try {
     Write-Host "Checking the base CIA (1.6 GB, this can take a minute)..."
     $len = (Get-Item -LiteralPath $Base).Length
     if ($len -ne $BaseSize) { Stop-Script 1 ("Wrong base file: it is {0:N0} bytes, the patched English base CIA is {1:N0}." -f $len, $BaseSize) }
-    if ((Get-FileSha $Base) -ne $BaseSha) { Stop-Script 1 "Wrong base file: SHA-256 does not match the v2.22 base CIA. Patch it again from your decrypted cartridge dump." }
+    if ((Get-FileSha $Base) -ne $BaseSha) { Stop-Script 1 "Wrong base file: SHA-256 does not match the v2.23 base CIA. Patch it again from your decrypted cartridge dump." }
     Write-Host "Checking the update CIA..."
     $len = (Get-Item -LiteralPath $Update).Length
     if ($len -ne $UpdSize) { Stop-Script 1 ("Wrong update file: it is {0:N0} bytes, the patched English update CIA is {1:N0}." -f $len, $UpdSize) }
     $sha = Get-FileSha $Update
-    if ($sha -eq $OldUpdSha) { Stop-Script 1 "That is the v2.21 update. Patch the update again with v2.22, install it, then use that CIA here." }
-    if ($sha -ne $UpdSha) { Stop-Script 1 "Wrong update file: SHA-256 does not match the v2.22 update CIA." }
+    if ($OldUpdSha -contains $sha) { Stop-Script 1 "That is an older update (v2.21 or v2.22). Patch the update again with v2.23, install it, then use that CIA here." }
+    if ($sha -ne $UpdSha) { Stop-Script 1 "Wrong update file: SHA-256 does not match the v2.23 update CIA." }
 
     $ips = [Convert]::FromBase64String($IpsBase64)
     if ((Get-BytesSha $ips) -ne $IpsSha) { Stop-Script 1 "This script is damaged (code patch check failed). Download it again." }

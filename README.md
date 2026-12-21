@@ -15,15 +15,15 @@ Two xdelta patches that produce the two CIAs from the Japanese game. The CIAs ar
 | File | Size | SHA-256 |
 |---|---:|---|
 | `DQMJ3P-base-fixed-0.1.0.cia` | 1,596,032,000 | 526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436 |
-| `DQMJ3P-update-fixed-3.4.0.cia` | 21,427,200 | f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31 |
+| `DQMJ3P-update-fixed-3.4.0.cia` | 21,693,440 | d3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96 |
 | `patches/DQMJ3P-base-fixed-0.1.0.xdelta` | 13,622,738 | 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8 |
-| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 4,960,229 | b429d11739ccf8bff08ab38a7905944ee5239c835f6ca6324265f161478c734a |
+| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 5,011,128 | 43ec5bd5d2f754b7d43d3c32a7c681f73e9cc701680ff9393156774012348bfc |
 
 Install **both CIAs**, the base first and then the update. The update carries the Ver.1.3 content and the executable, including the keyboard fix; the base carries the rest of the game's data. With only one of them installed you get a mix of old and new text.
 
 **Back up your save before updating from an older build.** Installing a new build over the old one keeps your save, so there's no need to delete the game first, and deleting it in FBI or the Home Menu can take the save with it. On a 3DS, Checkpoint or JKSM makes the backup. In Azahar or Citra, right click the game, pick Open Save Data Location, and copy that folder somewhere safe.
 
-**Coming from v2.21?** The v2.22 base patch makes exactly the same base CIA as v2.21 (same SHA-256), so only the update needs redoing and reinstalling.
+**Coming from v2.21 or v2.22?** The v2.22 and v2.23 base patches make exactly the same base CIA as v2.21 (same SHA-256), so only the update needs redoing and reinstalling.
 
 ## Applying the patches
 
@@ -74,7 +74,7 @@ Never done this before, or something already went wrong? Start again from here. 
 8. If it stops with a checksum mismatch, go back to **how you dumped**. They must be encrypted dumps decrypted on the PC, not decrypted or trimmed by GodMode9. Check the source sizes above too.
 9. You should now have `DQMJ3P-base-fixed-0.1.0.cia` and `DQMJ3P-update-fixed-3.4.0.cia`. Copy both to your SD card.
 10. Open FBI on your 3DS (you have it if you followed the usual modding guide), go to SD, and install **the base first, then the update**.
-11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.22" (the update patch) and the bottom right corner says "base EN 2.21" (the base patch, which v2.22 didn't change). No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. Builds before v2.12 show neither.
+11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.23" (the update patch) and the bottom right corner says "base EN 2.21" (the base patch, which v2.23 didn't change). No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. Builds before v2.12 show neither.
 
 Thanks to oho, who wrote these steps out on Discord.
 
@@ -135,7 +135,7 @@ One tester has played it this way on a real cartridge, with the installed Englis
 
 - Your cartridge and a 3DS with Luma3DS.
 - The two patched CIAs on a Windows PC, made as described above.
-- The English Ver.1.3 update (`DQMJ3P-update-fixed-3.4.0.cia`, v2.22) installed on the 3DS. Without a Ver.1.3 update this folder just gives you a black screen.
+- The English Ver.1.3 update (`DQMJ3P-update-fixed-3.4.0.cia`, v2.23) installed on the 3DS. Without a Ver.1.3 update this folder just gives you a black screen.
 
 **Steps**
 
@@ -150,7 +150,7 @@ One tester has played it this way on a real cartridge, with the installed Englis
    It should end with "DONE: 524 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
 4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation for example, rename it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
 5. With the 3DS off, hold SELECT and power on. In the Luma menu turn on "Enable game patching", then save and continue.
-6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.22" in the box above Continue.
+6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.23" in the box above Continue.
 
 **To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. If a later release changes the patches, delete the folder and build it again with that release's script, or you'll keep seeing the old text.
 

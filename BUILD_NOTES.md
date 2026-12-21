@@ -3149,3 +3149,56 @@ that folder for the base title ID, including while the update's executable is ru
   stored when those monsters were scouted under an English patch before v2.6, whose keyboard pre-filled two
   letters. Not reported: long play.
 - The script has the v2.22 hashes and file digest built in, so a later build needs it regenerated and uploaded again.
+
+## Seventy-fifth build, 2026-12-20: GitHub issues 5 and 7, a per-name audit of dialogue lines (v2.23)
+
+Update only; the base CIA and the card-safe base xdelta are the v2.22 ones (same hashes in the table). Rounds 90 to
+92 in rebuild.py after round 89, all on the update tree.
+
+round90.py: GitHub issue 5 (GoblinGuide, 2026-12-17, a photo from a real 3DS). The King's Mini Medal line read "did
+you bring me anymore Mini Medals?". A scan of every built .mes for "anymore" found two more where it means a
+quantity ("can't carry anymore" in the accessory trade), 3 labels in A01_00.mes in all; every other "anymore" in
+the game means "no longer" and is right.
+
+round91.py: GitHub issue 7 (GoblinGuide, 2026-12-20, six photos). The fusion result line broke mid-word on
+hardware: the wrapper had charged each run-time slot as the 18 px of the literal "%ls", but the soul and the
+Darkonium it holds can be 115 px and 75 px, so the worst case is 349 px on a 346 px line. The break moves before
+"created". Plain fixes: Yggdrasil Dew, Sizz Ward SP Book, three missing apostrophes. Wording calls decided by
+Gemini plus Opus (GEMINI_DQMJ3PRO_issue7_wording_20261220.md, OPUS_DQMJ3PRO_issue7_wording_20261220.md): Essence
+Extractor Dance 120 px to Extractor Dance 78, Combustive Rending Arts 120 to Combustive Rending 97, Forget to
+Unlearned and Remember to Learned. 25 labels written.
+
+round92.py: the rest of that audit. Every Script/Field dialogue line with %ls was re-measured with each slot holding
+the widest string it can hold (read from the event scripts), the player name at 121 px. Seven lines overflowed 346
+px and have their break moved (still two lines): Book Shop hand-over (377 px before), shop owner and butcher
+hand-overs (371, 361), Zoom List line (389), Chiu looking at the Gome-chan (351), the Djinn's seed (360), and the
+green Rainbow Fromage's exchange (378). Two of the folders, D02_36 and H01_00, exist only in the base, so the round
+copies all three files of each into the update (--promote-from); the game falls back to the base file by file and
+an event folder in the update replaces the base copy.
+
+Emulator check, 2026-12-20 (Azahar, a real save, nothing saved; _rig_v223/RESULT.md, captures in _rig_v223/cap):
+a throwaway update CIA with a marker sentence in H01_00.mes showed that marker on the red Rainbow Fromage in Wood Park,
+so the game reads the update's copy of a promoted event folder instead of the base's (H01_00 carries the green
+exchange line too; D02_36 is promoted the same way but was not checked). With the real v2.23 update the title
+box reads "EN 2.23"; the top-screen skill list on Witch Valencia shows "Extractor Dance" whole on row 1; the Slime SP
+Book and the Monk EX Book show "Unlearned" and "Learned" whole at the right of the monster rows. Not reached: "Chance
+Unnatural Order" (no monster with that trait was found; the one "Unnatural Order" seen is a skill and fits), the
+Combustive Rending row, and every dialogue line of rounds 91 and 92.
+
+rebuild_v223.log: base 13,955 of 13,955 files identical to v2.21; update 133 files. Against v2.22, eight differ (five
+Message/ files, A01_00, A01_02 and EventCommon) and six are new (D02_36 and H01_00, three files each). boxfit 32,674
+checked, 0 over; the slot-cut and stale-name guards pass. 35 labels changed in all: 33 in the eight changed files
+(ciadiff.txt) plus 2 in the promoted D02_36 and H01_00 (rounds 90, 91 and 92: 3 + 25 + 7).
+
+The pack (pack_v223_upd.sh, update only): codepatch.py applies the same 174 words plus 1 already present. The patched
+code md5 is ea970b7668a86ab3801b8fd666394f4c, two bytes from v2.22's 76c168d7 (the version digit in the two pill
+words, 0x1d29dc and 0x2350fc: "EN 2.22" to "EN 2.23"). Every other code byte is the v2.22 one. The update xdelta is
+built the tolerant way (build_xdelta_v223_upd.py, -a -A against the scrambled source). prove_v223.log: the real
+source, a copy with the volatile areas randomised and a fresh decrypt all give the update CIA below; the base patch
+still gives the v2.21 base CIA from the real source, a copy with all five header areas randomised, one with 32 MiB
+appended and a fresh decrypt; a copy with one RomFS byte flipped fails, as it should. Shipped files:
+
+- DQMJ3P-base-fixed-0.1.0.cia: 1,596,032,000 bytes, sha256 526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436 (same as v2.21 and v2.22)
+- DQMJ3P-update-fixed-3.4.0.cia: 21,693,440 bytes, sha256 d3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96
+- patches/DQMJ3P-base-fixed-0.1.0.xdelta: 13,622,738 bytes, sha256 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8 (same as v2.22)
+- patches/DQMJ3P-update-fixed-3.4.0.xdelta: 5,011,128 bytes, sha256 43ec5bd5d2f754b7d43d3c32a7c681f73e9cc701680ff9393156774012348bfc
