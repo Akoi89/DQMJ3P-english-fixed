@@ -147,12 +147,14 @@ One tester has played it this way on a real cartridge, with the installed Englis
    powershell -ExecutionPolicy Bypass -File .\DQMJ3P_luma_pack.ps1
    ```
 
-   It should end with "DONE: 524 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
+   It should end with "DONE: 528 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
 4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation for example, rename it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
 5. With the 3DS off, hold SELECT and power on. In the Luma menu turn on "Enable game patching", then save and continue.
 6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.23" in the box above Continue.
 
 **To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. If a later release changes the patches, delete the folder and build it again with that release's script, or you'll keep seeing the old text.
+
+**Don't add the DQMJ3P Online patch to this folder.** Both use a file called `code.ips` in the same place, so putting theirs in wipes out this build's code fixes, like the longer names in menus and battle. If you want to play online, play the installed English copy instead: rename the `00040000001ACB00` folder this script made, then follow their guide. I've asked its author about a version that has both.
 
 Please don't share the `DQMJ3P_luma` folder. It's made of game files. The script itself holds none: it reads your two CIAs, checks them against the hashes above, and copies out what the translation changed, plus the patch's own changes to the game's code.
 
@@ -164,9 +166,11 @@ Crashes, soft-locks, text that said the wrong thing, spelling, names cut short i
 
 - **Long monster names get shortened.** A stored name holds 11 characters, so "Metal Pearl Slime" is cut to 11 when you obtain or rename it. A wild one shows its first 11 in battle, or its first 9 plus " A" and " B" when two of a kind are on the field. The main bosses fight under a short name that fits ("Bundold" rather than "Bundold, the Thief"), and most of them keep the full title in the Library. Some bosses are still cut, like the Insurgent Demons. The record field is 24 bytes; widening it would change the save format.
 - **Names already in your save don't change.** The name is written onto the monster once, when you scout or fuse it, so monsters already in your party keep whatever your old build gave them. Only ones you get from now on use the corrected names. Names already cut to 8 stay until renamed.
-- **Online content is out of scope:** the Wi-Fi Square shop, download monsters and events, StreetPass and SpotPass exclusives, the transfers. [Anthony's plugin](https://github.com/Anthcny144/DQMJ3P-unobtainable-content) restores it, on a modded 3DS with the Luma plugin loader or on Azahar.
-  - It asks for a game whose code is untouched. This build changes 174 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, and the title menu's version box.
-  - I checked all nine addresses it uses (five hooks, four version probes). Every one still holds the stock instructions and the nearest changed word is over three kilobytes away, so the two should coexist. I haven't run them together.
+- **Online content isn't part of this patch:** online battles, the Wi-Fi Square shop, download monsters and events, StreetPass and SpotPass exclusives, and the monster transfers. Two separate projects bring a lot of it back.
+  - [DQMJ3P Online](https://github.com/Lurpigi/DQMJ3P-Online), by Lurpigi, is a beta with replacement servers for Wi-Fi battles, the G-Cup, the Grand Prix, present codes and the coin shop. If you try it, follow its setup guide. The files marked English Fixed 2.21 are right for v2.23 too, but pick the one for your system, because the Azahar file can crash a real 3DS. Use it with the two CIAs installed, not with the [Luma cartridge folder](#playing-on-the-cartridge-itself-luma). I compared the files and all of this build's code fixes stay in place that way, but I haven't played online with it. Report online problems to that project.
+  - [Anthony's plugin](https://github.com/Anthcny144/DQMJ3P-unobtainable-content) unlocks the discontinued content on your own system, without a server, on a modded 3DS with the Luma plugin loader or on Azahar. I haven't checked whether it works alongside DQMJ3P Online.
+  - The plugin's page lists this patch as compatible. This build changes 174 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, and the title menu's version box.
+  - I checked all nine addresses the plugin uses (five hooks, four version probes). Every one still holds the stock instructions and the nearest changed word is over three kilobytes away, so the two should coexist. I haven't run them together.
 - **One label might not fit.** The local wireless battle counter uses the word "Battle" instead of a single character, so it might look cramped. I haven't seen it on screen yet, so a screenshot would settle it.
 - **Text that lands against a number or a name the game prints.** The game writes some
   values in at the moment it draws the line, a monster's name, a count, a place. Where a
