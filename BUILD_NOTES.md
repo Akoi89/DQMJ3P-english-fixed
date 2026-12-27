@@ -3202,3 +3202,89 @@ appended and a fresh decrypt; a copy with one RomFS byte flipped fails, as it sh
 - DQMJ3P-update-fixed-3.4.0.cia: 21,693,440 bytes, sha256 d3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96
 - patches/DQMJ3P-base-fixed-0.1.0.xdelta: 13,622,738 bytes, sha256 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8 (same as v2.22)
 - patches/DQMJ3P-update-fixed-3.4.0.xdelta: 5,011,128 bytes, sha256 43ec5bd5d2f754b7d43d3c32a7c681f73e9cc701680ff9393156774012348bfc
+
+## Seventy-sixth build, 2026-12-23: a second read of the text, the race opponents' names (v2.24, never released)
+
+A test build, replaced by v2.25 below before anyone else got it. Base and update both change.
+
+round93.py (data in round93.json): 277 text edits in 75 files, groups 1 to 21 of a read-only audit of v2.23 that
+compared every line with the Japanese again. One reversed yes/no question, fusion and shortcut help that gave the
+wrong rule, "Cyclown" (a monster) printed for the move Wind Sickles, spoken names against name tags, menu names that
+do not exist, 2021 names left in the Summary, five names for the plus value, competition and place names, race help,
+match result lines, visible typos, item and machine names, hint directions and button labels. The game opens each file
+by a fixed path, rom:/ (the base game only) or patch:/ (the update), so a copy in the wrong layer is never read: the
+first local build had 33 files in the update where nothing reads them. They are in the base now, and
+deadfile_guard.py stops a build that adds a file the game never opens (paths in gamepaths_v221.txt). No released
+version had such files.
+
+round94.py: data/Parameter/RaceRankParam.tp, 30 race opponent names, Japanese in every release until now. UTF-16
+fields of 16 bytes, and the program copies at most 8 characters. Red, Yellow, Green, Jack, Queen, Ace, Chomach and
+Nochorin are the names the text already used; Nochoppe, Nochomi, Nochosky, Nocholiz, Nochowin and Nochogar are new
+(ノチョッペ, ノチョミ, ノチョルスキー, ノチョザベス, ノチョーイン, ノチョルガー), checked with a second opinion. Red, Yellow and Green seen in an emulator on 2026-12-23, in the race and on the results list. The table holds five more line-ups with names such as Nochosky; I haven't found where those show up in the game, but I put the longest of them in a test build and they fit in the same places.
+
+## Seventy-seventh build, 2026-12-24: the whole text read again, long names no longer cut (v2.25)
+
+Base and update both change, so both patches need redoing. This is the first release since v2.23.
+
+round95.py (data in round95.json): 3,648 text edits in 328 files on top of round 93; with rounds 96 to 99 below they touch
+4,809 labels in 349 files. Every line was edited by one reader against the Japanese and checked by a second one. The
+largest groups: skill and trait help (who a move hits, what a trait really does), story and side character lines that
+had drifted from the Japanese, one spelling for each name and machine, quest directions, StreetPass and ranking
+messages, and punctuation.
+
+round96.py (data in round96.json, 2026-12-25): 38 labels in the name lists, which the big read had left out. Fifteen
+third-rank skill books and nine job books are named after the skill set they teach (Priest's Book taught Monk while a
+separate Priest set exists; it is Monk Book now), nine typos, one trait name, one trait description that named a status
+the game doesn't have, and the series' hero Erdrick in two bestiary pages. Second opinions in
+GEMINI_DQMJ3PRO_ROUND96_NAMES.md and OPUS_DQMJ3PRO_ROUND96_NAMES.md. Nine of the names were seen in the bag and accessory lists
+in the emulator; the rest were checked by file and width.
+
+round97.py (data in round97.json, 2026-12-25): 192 small wording edits. 99 item descriptions write a bonus the same
+way as the rest ("Max HP +8", not "HP+8"). A length of time in battle is always counted in rounds, where 74 texts said
+"turns"; "turn" is kept for one monster's own move, and for "miss a turn". The other 19: a missing "the" in two hints, five race
+messages, dots at the start or end of six story lines, one trait description, and the spelling of "rounds" in the rest. One label
+in the base game's reactor.arc too: the camera drone's hint reads "Up/Down/Side", because it moves sideways as well.
+Second opinions in GEMINI_DQMJ3PRO_ROUND97.md and OPUS_DQMJ3PRO_ROUND97.md.
+
+round98.py (data in round98.json, 2026-12-26): 156 labels in 61 files, from reading the finished English straight
+through once more, all 20,579 lines, with every find checked against the Japanese. A partner order said "Partner found"
+where it means "Get Any Item", a child in Polar Park said the opposite of the Japanese, a scouting quest asked for "4
+Slimes" where any Slime-family monster counts, and Zoom names differed from the ones the quests use. The rest are typos,
+missing question marks and small wording.
+
+round99.py (data in round99.json, 2026-12-26 to 27): 733 labels in 16 files, from two reports by GoblinGuide (issues 8
+and 9). Skill books are "[Skill] Book" now, so "Cat's Book" is "Purrgatroyd Book"; 17 keep the names they
+had: the ten Mist books (the Japanese shortens those too), three "Quake & Gravity Ward" ones and four monster books that are too long. Their descriptions list every ability, where a "Skill:" line and a
+"MASTERED" line used to push the last two off the box. The four "Wake & X" families are "Awakened X": the Japanese 目覚めし means
+awakened, it isn't a slip for Quake. Also Colossus, Wondrous, Weathering Wind, Seed of Skill and other item names in the singular,
+the "PHY/MAG/... abilities become more effective." traits in one wording, Profound Piper's help, and the Library sort "ABC" (五十音, the order of the
+Japanese names) is "JP Name". The sort itself is the same. Second opinions in
+GEMINI_DQMJ3PRO_ROUND99_BOOKS_20261227.md and OPUS_DQMJ3PRO_ROUND99_BOOKS_20261227.md.
+
+layoutfix99.py: four things on screen from the same reports. The "Ride Type:" label is up 1 pixel, the Reactor's "Family / Lv. /
+Rank" heading is up 3, "Battle" and its number fit on one line in the Survival Battle, and the Ultra Body icon is a U beside the N, S, M
+and G ones (one glyph of break_font.bffnt, in both the base and the update).
+
+mesalign.py: every text is back on a 4 byte boundary, as in the Japanese files. The project's writer had left about half
+of them 2 bytes off since the first releases. No fault from it was ever seen; it is a precaution, because a real console
+is stricter about alignment than an emulator.
+
+Code (codepatch.py, 220 changed words in all, md5 627c12b6d1ff912b7e1ca1b6636ff46c, 174 in v2.23): the title over the
+keyboard when you name a monster ("<species>'s name") was built in six places, in buffers of 16 or
+32 units, and five of them could need 34; the Reactor's heading copied 15 letters of a species name; the Summary's chapter list copied 15 letters of a
+title. The caps are higher now and the stack frames grew to match. Checked by running the changed functions with every
+one of the 770 different species names, and by a second reviewer. Details in CODE_PATCH_NOTES.md.
+
+Emulator check, 2026-12-24 (Azahar, real save, nothing saved): title stamps "EN 2.25" and "base EN 2.25", Continue, the
+naming screen with the longest name, the fusion screens and their Books message, the Summary list, menus, and about 300
+dialogue boxes from cutscenes and towns. That is a sample; most of the changed lines were checked in the files only.
+Real 3DS, 2026-12-27 (original 3DS, both CIAs installed): the game starts and a new game begins. Loading a save, the
+naming keyboard, the Library, fusion and a race have not been tried there.
+
+Patches proven on the real source, on copies with the header areas randomised, on a base with extra data appended and on
+a fresh decrypt; a copy with one RomFS byte flipped fails, as it should. Shipped files:
+
+- DQMJ3P-base-fixed-0.1.0.cia: 1,596,019,712 bytes, sha256 7e0cc8d9f7f8868dafd186633eb9e0313399873e16e7ef571aa61e41c0135255
+- DQMJ3P-update-fixed-3.4.0.cia: 24,728,576 bytes, sha256 9c8e5e0a12f990f86f6b498263c473cd5c459111cc71fd0297b90c8124adba71
+- patches/DQMJ3P-base-fixed-0.1.0.xdelta: 13,632,377 bytes, sha256 f3ed33bc62deee4b7e47a790af6acca4c345f92453ea3a3ba69cd32dc67220c8
+- patches/DQMJ3P-update-fixed-3.4.0.xdelta: 4,654,777 bytes, sha256 b82c765daea3f7018ad1c5ca9b1a0e665ecc3204394eaa7ce59f3b7951b6adb4

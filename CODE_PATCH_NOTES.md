@@ -194,11 +194,11 @@ re-run the paths that build these panels, and the black-screen bug in section
 
 ## 6. Where this build stands
 
-174 changed words in the update's executable, md5 `ea970b76` (v2.23). If you are
-counting against codepatch.py, that file has 175 entries: the one at `0x7747a8`
+220 changed words in the update's executable, md5 `627c12b6` (v2.25). If you are
+counting against codepatch.py, that file has 221 entries: the one at `0x7747a8`
 writes the bytes already there and changes nothing, so the built file differs
-from the Japanese original in 174 words. Ten of them, new in v2.12, change the
-title menu's version box from "Ver.1.3" to "EN 2.23" (the format literal in the
+from the Japanese original in 220 words. Ten of them, new in v2.12, change the
+title menu's version box from "Ver.1.3" to "EN 2.25" (the format literal in the
 two copies of its writer, and a never-taken branch nopped). The literal's words
 change with each release's number, so the md5 does too; v2.12's was `e86f960a`. These notes said 154 until v2.7,
 because the figure came from the length of the list rather than the artifact.
@@ -210,6 +210,23 @@ with the frame grown to hold it), and the word count had not been updated
 since. Nothing in the name family is known-broken now.
 
 The base title's executable is untouched.
+
+### Titles built in small stack buffers (v2.25, 46 words)
+
+Three more places copied a name into a buffer too short for English. A species name can be 25 letters and has an icon
+in front; "'s name" after it makes 34 units with the end mark.
+
+- The title over the keyboard when you name a monster. Six functions build it, one for each screen that asks, in
+  buffers of 16 or 32 units. `0x2f96d4` now has 30 units (its text has no "'s name" added in the buffer); `0x446d50`,
+  `0x5ad0bc`, `0x5b6c94`, `0x5b6f2c` and `0x5d2e9c` have 40. `0x5b6c94` has no caller, it's the same code as the copy
+  inlined in `0x5b6f2c`, and it's patched only to keep the pair alike.
+- The Reactor's heading over a monster, two functions around `0x27251c` and `0x272a88`: 17 units, now 32.
+- The Summary's chapter list, `0x40eac0`: a cap of 15 letters, now 17. "Darkiron Bastille" is the only title that
+  needed it.
+
+Each stack frame grew by what its buffer needed, and every exit gives the same amount back. None of these functions
+reads an argument from the stack, so nothing else moves. I ran the changed code in an emulated CPU with all 770
+different species names and compared the text it built with the full name.
 
 ### Quick Fusion Filters: the second name (v2.21)
 

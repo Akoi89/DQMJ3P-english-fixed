@@ -14,16 +14,16 @@ Two xdelta patches that produce the two CIAs from the Japanese game. The CIAs ar
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `DQMJ3P-base-fixed-0.1.0.cia` | 1,596,032,000 | 526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436 |
-| `DQMJ3P-update-fixed-3.4.0.cia` | 21,693,440 | d3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96 |
-| `patches/DQMJ3P-base-fixed-0.1.0.xdelta` | 13,622,738 | 3872a19d7d8b139c13978c79f11a9085a9f4d613b9c24d841a338d852f10eda8 |
-| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 5,011,128 | 43ec5bd5d2f754b7d43d3c32a7c681f73e9cc701680ff9393156774012348bfc |
+| `DQMJ3P-base-fixed-0.1.0.cia` | 1,596,019,712 | 7e0cc8d9f7f8868dafd186633eb9e0313399873e16e7ef571aa61e41c0135255 |
+| `DQMJ3P-update-fixed-3.4.0.cia` | 24,728,576 | 9c8e5e0a12f990f86f6b498263c473cd5c459111cc71fd0297b90c8124adba71 |
+| `patches/DQMJ3P-base-fixed-0.1.0.xdelta` | 13,632,377 | f3ed33bc62deee4b7e47a790af6acca4c345f92453ea3a3ba69cd32dc67220c8 |
+| `patches/DQMJ3P-update-fixed-3.4.0.xdelta` | 4,654,777 | b82c765daea3f7018ad1c5ca9b1a0e665ecc3204394eaa7ce59f3b7951b6adb4 |
 
-Install **both CIAs**, the base first and then the update. The update carries the Ver.1.3 content and the executable, including the keyboard fix; the base carries the rest of the game's data. With only one of them installed you get a mix of old and new text.
+Install **both CIAs**, the base first and then the update. The update carries the Ver.1.3 content and the executable, including the code fixes; the base carries the rest of the game's data. With only one of them installed you get a mix of old and new text.
 
 **Back up your save before updating from an older build.** Installing a new build over the old one keeps your save, so there's no need to delete the game first, and deleting it in FBI or the Home Menu can take the save with it. On a 3DS, Checkpoint or JKSM makes the backup. In Azahar or Citra, right click the game, pick Open Save Data Location, and copy that folder somewhere safe.
 
-**Coming from v2.21 or v2.22?** The v2.22 and v2.23 base patches make exactly the same base CIA as v2.21 (same SHA-256), so only the update needs redoing and reinstalling.
+**Coming from an older version?** Redo both patches on your Japanese files and install both CIAs again, the base first. The base CIA stayed the same from v2.21 to v2.23, but v2.25 changes it, so don't skip it this time. If you made a Luma folder, it shows the old text over both CIAs, so delete it, build a new one with this release's script and copy it to the card again. It starts on a real 3DS and a new game begins fine; the rest of my testing was in an emulator.
 
 ## Applying the patches
 
@@ -74,7 +74,7 @@ Never done this before, or something already went wrong? Start again from here. 
 8. If it stops with a checksum mismatch, go back to **how you dumped**. They must be encrypted dumps decrypted on the PC, not decrypted or trimmed by GodMode9. Check the source sizes above too.
 9. You should now have `DQMJ3P-base-fixed-0.1.0.cia` and `DQMJ3P-update-fixed-3.4.0.cia`. Copy both to your SD card.
 10. Open FBI on your 3DS (you have it if you followed the usual modding guide), go to SD, and install **the base first, then the update**.
-11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.23" (the update patch) and the bottom right corner says "base EN 2.21" (the base patch, which v2.23 didn't change). No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. Builds before v2.12 show neither.
+11. **Check both went on.** The title menu shows which versions you have: the small box above Continue says "EN 2.25" (the update patch) and the bottom right corner says "base EN 2.25" (the base patch). If the corner shows an older number, such as "base EN 2.21", the old base is still installed, so patch and install the base again. An older number in the box, such as "EN 2.23", means the same for the update. If you've ever set up the [Luma folder](#playing-on-the-cartridge-itself-luma), look there first: an old one shows its own numbers and text over whatever you install. Delete it, build a new one with this release's script and copy it to the card. No corner line means the base didn't install, so install the base CIA too; "Ver.1.3" in the box means the update didn't. Builds before v2.12 show neither.
 
 Thanks to oho, who wrote these steps out on Discord.
 
@@ -129,13 +129,13 @@ Fair warning on step 4: these patches were built and checked on Windows. The siz
 
 The patches give you an English copy that installs next to the cartridge. If you'd rather play the cartridge, a script can build a folder that Luma3DS reads from your SD card, and the cartridge shows up in English. Nothing gets written to the cartridge.
 
-One tester has played it this way on a real cartridge, with the installed English copy deleted: their old save loaded, the status screen, the Standby menu, the town dialogue and a battle were English with nothing overlapping, and a save made on the cartridge loaded again after switching the 3DS off and on. Nobody has reported a long play yet, so if you try one, tell me how it goes.
+One tester has played v2.22 this way on a real cartridge, with the installed English copy deleted. Their old save loaded, and the status screen, the Standby menu, the town dialogue and a battle were in English with nothing overlapping. A save made on the cartridge loaded again after switching the 3DS off and on. The v2.25 folder hasn't been on a real 3DS yet, and nobody has reported a long play, so if you try either, tell me how it goes.
 
 **You need**
 
 - Your cartridge and a 3DS with Luma3DS.
 - The two patched CIAs on a Windows PC, made as described above.
-- The English Ver.1.3 update (`DQMJ3P-update-fixed-3.4.0.cia`, v2.23) installed on the 3DS. Without a Ver.1.3 update this folder just gives you a black screen.
+- The English Ver.1.3 update (`DQMJ3P-update-fixed-3.4.0.cia`, v2.25) installed on the 3DS. Without a Ver.1.3 update this folder just gives you a black screen.
 
 **Steps**
 
@@ -147,12 +147,12 @@ One tester has played it this way on a real cartridge, with the installed Englis
    powershell -ExecutionPolicy Bypass -File .\DQMJ3P_luma_pack.ps1
    ```
 
-   It should end with "DONE: 528 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
-4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation for example, rename it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
+   It should end with "DONE: 907 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
+4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation or an older version of this build, rename or delete it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
 5. With the 3DS off, hold SELECT and power on. In the Luma menu turn on "Enable game patching", then save and continue.
-6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.23" in the box above Continue.
+6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.25" in the box above Continue and "base EN 2.25" in the bottom right corner. The corner line comes from the folder you just copied.
 
-**To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. If a later release changes the patches, delete the folder and build it again with that release's script, or you'll keep seeing the old text.
+**To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. When a release changes the patches, as v2.25 does, delete the folder, redo both patches on the PC, install the new update CIA, build the folder again with that release's script and copy it to the card, or you'll keep seeing the old text.
 
 **Don't add the DQMJ3P Online patch to this folder.** Both use a file called `code.ips` in the same place, so putting theirs in wipes out this build's code fixes, like the longer names in menus and battle. If you want to play online, play the installed English copy instead: rename the `00040000001ACB00` folder this script made, then follow their guide. I've asked its author about a version that has both.
 
@@ -164,13 +164,14 @@ Crashes, soft-locks, text that said the wrong thing, spelling, names cut short i
 
 ## Not fixed, known
 
-- **Long monster names get shortened.** A stored name holds 11 characters, so "Metal Pearl Slime" is cut to 11 when you obtain or rename it. A wild one shows its first 11 in battle, or its first 9 plus " A" and " B" when two of a kind are on the field. The main bosses fight under a short name that fits ("Bundold" rather than "Bundold, the Thief"), and most of them keep the full title in the Library. Some bosses are still cut, like the Insurgent Demons. The record field is 24 bytes; widening it would change the save format.
+- **Long monster names get shortened.** A stored name holds 11 characters, so "Metal King Slime" is cut to 11 when you obtain or rename it. A wild one shows its first 11 in battle, or its first 9 plus " A" and " B" when two of a kind are on the field. The main bosses fight under a short name that fits ("Bundold" rather than "Bundold, the Thief"), and most of them keep the full title in the Library. Some bosses are still cut, like the Insurgent Demons. The record field is 24 bytes; widening it would change the save format.
+- **A long disc name can lose its last letters.** A disc's name is built from three words, and the game keeps 31 characters of it.
 - **Names already in your save don't change.** The name is written onto the monster once, when you scout or fuse it, so monsters already in your party keep whatever your old build gave them. Only ones you get from now on use the corrected names. Names already cut to 8 stay until renamed.
 - **Online content isn't part of this patch:** online battles, the Wi-Fi Square shop, download monsters and events, StreetPass and SpotPass exclusives, and the monster transfers. Two separate projects bring a lot of it back.
-  - [DQMJ3P Online](https://github.com/Lurpigi/DQMJ3P-Online), by Lurpigi, is a beta with replacement servers for Wi-Fi battles, the G-Cup, the Grand Prix, present codes and the coin shop. If you try it, follow its setup guide. The files marked English Fixed 2.21 are right for v2.23 too, but pick the one for your system, because the Azahar file can crash a real 3DS. Use it with the two CIAs installed, not with the [Luma cartridge folder](#playing-on-the-cartridge-itself-luma). I compared the files and all of this build's code fixes stay in place that way, but I haven't played online with it. Report online problems to that project.
+  - [DQMJ3P Online](https://github.com/Lurpigi/DQMJ3P-Online), by Lurpigi, is a beta with replacement servers for Wi-Fi battles, the G-Cup, the Grand Prix, present codes and the coin shop. If you try it, follow its setup guide. The files marked English Fixed 2.21 were right for v2.23, and I haven't compared them with the new code in v2.25 yet. Pick the one for your system, because the Azahar file can crash a real 3DS. Use it with the two CIAs installed, not with the [Luma cartridge folder](#playing-on-the-cartridge-itself-luma). I compared the files with v2.23 and all of its code fixes stay in place that way, but I haven't played online with it. Report online problems to that project.
   - [Anthony's plugin](https://github.com/Anthcny144/DQMJ3P-unobtainable-content) unlocks the discontinued content on your own system, without a server, on a modded 3DS with the Luma plugin loader or on Azahar. I haven't checked whether it works alongside DQMJ3P Online.
-  - The plugin's page lists this patch as compatible. This build changes 174 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, and the title menu's version box.
-  - I checked all nine addresses the plugin uses (five hooks, four version probes). Every one still holds the stock instructions and the nearest changed word is over three kilobytes away, so the two should coexist. I haven't run them together.
+  - The plugin's page lists this patch as compatible. This build changes 220 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, the title over the naming keyboard, the Reactor's heading, the Summary's chapter list, and the title menu's version box.
+  - I checked all nine addresses the plugin uses (five hooks, four version probes). Every one still holds the stock instructions. The nearest changed word is about 400 bytes away, in a different function, so the two should coexist. I haven't run them together.
 - **One label might not fit.** The local wireless battle counter uses the word "Battle" instead of a single character, so it might look cramped. I haven't seen it on screen yet, so a screenshot would settle it.
 - **Text that lands against a number or a name the game prints.** The game writes some
   values in at the moment it draws the line, a monster's name, a count, a place. Where a

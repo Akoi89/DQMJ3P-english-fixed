@@ -1,5 +1,5 @@
 # DQMJ3P_luma_pack.ps1 - Builds the Luma folder that shows the Japanese cartridge of
-# Dragon Quest Monsters: Joker 3 Professional in English, from the two patched v2.23 CIAs you made.
+# Dragon Quest Monsters: Joker 3 Professional in English, from the two patched v2.25 CIAs you made.
 # It only reads the CIAs. It writes one new folder and changes nothing else.
 # Usage: put it next to the two CIAs, then
 #   powershell -ExecutionPolicy Bypass -File .\DQMJ3P_luma_pack.ps1
@@ -12,15 +12,16 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $BaseName = 'DQMJ3P-base-fixed-0.1.0.cia'
-$BaseSize = [long]1596032000
-$BaseSha = '526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436'
+$BaseSize = [long]1596019712
+$BaseSha = '7e0cc8d9f7f8868dafd186633eb9e0313399873e16e7ef571aa61e41c0135255'
+$OldBaseSha = @('526c784b94e9a7519adf1babfa7325851efa6eb1358830dbb4e5af8ad4333436', '1d3c9c4038f7c2fc08766c1ebd74f66b912d35b7930da8e2f8fab5134382563b')
 $UpdName = 'DQMJ3P-update-fixed-3.4.0.cia'
-$UpdSize = [long]21693440
-$UpdSha = 'd3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96'
-$OldUpdSha = @('5c1f39991fd3aa4bce7e2605214b5960fc3784d93961e11c76759fbae5d76974', 'f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31')
-$FileCount = 528
-$ManifestSha = 'b3746380b57e43885c4cfb3a27198aecf7ca2bcc0ba7cf8064b86de1f8068314'
-$IpsSha = '15bfad0d86dd7a651bef9637b35aa8f263de21b1994bf990f3960874001d979f'
+$UpdSize = [long]24728576
+$UpdSha = '9c8e5e0a12f990f86f6b498263c473cd5c459111cc71fd0297b90c8124adba71'
+$OldUpdSha = @('5c1f39991fd3aa4bce7e2605214b5960fc3784d93961e11c76759fbae5d76974', 'f13150b0a3c1ccddb56ecd7cd8f5f0c54c1789e2aa5a8a2c93a233e3bd2c8a31', 'd3a0cbfe4552b3a274b91cf7751e0b618b7302cbeac288634842f421dfa85c96', '5aa828ccfd71cf159c1e1783bf56d17112cc7ae83b4708720b2f3d54291808ab')
+$FileCount = 907
+$ManifestSha = '7e89dfde034e50eedb141b68ed32d1d1d8f363610aa5c6769b49900fb24c5841'
+$IpsSha = '7ab83e0a6d8450479635d21d108c9a9c2ffb9d0deb9be485e7a1078173694acf'
 $TitleId = '00040000001ACB00'
 
 # my patched words for the update executable
@@ -32,22 +33,246 @@ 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
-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
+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
+bABsAG8AIAB0AGgAZQByAGUAIQBFT0Y=
 '@
 
 # B = copied from the base CIA, U = copied from the update CIA
 $List = @'
 B data/ExtSaveData/break.icn
+B data/Field/Demo/demo001/demo001.mes
+B data/Field/Demo/demo007/demo007.mes
+B data/Field/Demo/demo009/demo009.mes
+B data/Field/Demo/demo010/demo010.mes
+B data/Field/Demo/demo011/demo011.mes
+B data/Field/Demo/demo012/demo012.mes
+B data/Field/Demo/demo014/demo014.mes
+B data/Field/Demo/demo015/demo015.mes
+B data/Field/Demo/demo016/demo016.mes
+B data/Field/Demo/demo017/demo017.mes
+B data/Field/Demo/demo018/demo018.mes
+B data/Field/Demo/demo019/demo019.mes
+B data/Field/Demo/demo020/demo020.mes
+B data/Field/Demo/demo021/demo021.mes
+B data/Field/Demo/demo022/demo022.mes
+B data/Field/Demo/demo025/demo025.mes
+B data/Field/Demo/demo032/demo032.mes
+B data/Field/Demo/demo033/demo033.mes
+B data/Field/Demo/demo034/demo034.mes
+B data/Field/Demo/demo037/demo037.mes
+B data/Field/Demo/demo041/demo041.mes
+B data/Field/Demo/demo042/demo042.mes
+B data/Field/Demo/demo047/demo047.mes
+B data/Field/Demo/demo048/demo048.mes
+B data/Field/Demo/demo050/demo050.mes
+B data/Field/Demo/demo101/demo101.mes
+B data/Field/Demo/demo102/demo102.mes
+B data/Field/Demo/demo103/demo103.mes
+B data/Field/Demo/demo104/demo104.mes
+B data/Field/Demo/demo105/demo105.mes
+B data/Field/Demo/demo108/demo108.mes
+B data/Field/Demo/demo109/demo109.mes
+B data/Field/Demo/demo110/demo110.mes
+B data/Field/Demo/demo111/demo111.mes
+B data/Field/Demo/demo113/demo113.mes
+B data/Field/Demo/demo114/demo114.mes
+B data/Field/Demo/demo115/demo115.mes
+B data/Field/Demo/demo116/demo116.mes
+B data/Field/Demo/demo120/demo120.mes
+B data/Field/Demo/demo122/demo122.mes
+B data/Field/Demo/demo123/demo123.mes
+B data/Field/Demo/demo124/demo124.mes
+B data/Field/Demo/demo127/demo127.mes
+B data/Field/Demo/demo130/demo130.mes
+B data/Field/Demo/demo132/demo132.mes
+B data/Field/Demo/demo202/demo202.mes
+B data/Field/Demo/demo203/demo203.mes
+B data/Field/Demo/demo204/demo204.mes
+B data/Field/Demo/demo206/demo206.mes
+B data/Field/Demo/demo207/demo207.mes
+B data/Field/Demo/demo208/demo208.mes
+B data/Field/Demo/demo210/demo210.mes
+B data/Field/Demo/demo211/demo211.mes
+B data/Field/Demo/demo212/demo212.mes
+B data/Field/Demo/demo213/demo213.mes
+B data/Field/Demo/demo214/demo214.mes
+B data/Field/Demo/demo219/demo219.mes
+B data/Field/Demo/demo220/demo220.mes
+B data/Field/Demo/demo301/demo301.mes
+B data/Field/Demo/demo302/demo302.mes
+B data/Field/Demo/demo304/demo304.mes
+B data/Field/Demo/demo306/demo306.mes
+B data/Field/Demo/demo311/demo311.mes
+B data/Field/Demo/demo312/demo312.mes
+B data/Field/Demo/demo313/demo313.mes
+B data/Field/Demo/demo314/demo314.mes
+B data/Field/Demo/demo315/demo315.mes
+B data/Field/Demo/demo316/demo316.mes
+B data/Field/Demo/demo317/demo317.mes
+B data/Field/Demo/demo318/demo318.mes
+B data/Field/Demo/demo319/demo319.mes
+B data/Field/Demo/demo320/demo320.mes
+B data/Field/Demo/demo321/demo321.mes
+B data/Field/Demo/demo322/demo322.mes
+B data/Field/Demo/demo323/demo323.mes
+B data/Field/Demo/demo325/demo325.mes
+B data/Field/Demo/demo330/demo330.mes
+B data/Field/Demo/demo402/demo402.mes
+B data/Field/Demo/demo403/demo403.mes
+B data/Field/Demo/demo404/demo404.mes
+B data/Field/Demo/demo407/demo407.mes
+B data/Field/Demo/demo408/demo408.mes
+B data/Field/Demo/demo410/demo410.mes
+B data/Field/Demo/demo411/demo411.mes
+B data/Field/Demo/demo412/demo412.mes
+B data/Field/Demo/demo414/demo414.mes
+B data/Field/Demo/demo415/demo415.mes
+B data/Field/Demo/demo416/demo416.mes
+B data/Field/Demo/demo417/demo417.mes
+B data/Field/Demo/demo420/demo420.mes
+B data/Field/Demo/demo421/demo421.mes
+B data/Field/Demo/demo422/demo422.mes
+B data/Field/Demo/demo423/demo423.mes
+B data/Field/Demo/demo424/demo424.mes
+B data/Field/Demo/demo425/demo425.mes
+B data/Field/Demo/demo430/demo430.mes
+B data/Field/Demo/demo501/demo501.mes
+B data/Field/Demo/demo502/demo502.mes
+B data/Field/Demo/demo503/demo503.mes
+B data/Field/Demo/demo504/demo504.mes
+B data/Field/Demo/demo505/demo505.mes
+B data/Field/Demo/demo507/demo507.mes
+B data/Field/Demo/demo509/demo509.mes
+B data/Field/Demo/demo514/demo514.mes
+B data/Field/Demo/demo515/demo515.mes
+B data/Field/Demo/demo516/demo516.mes
+B data/Field/Demo/demo517/demo517.mes
+B data/Field/Demo/demo518/demo518.mes
+B data/Field/Demo/demo519/demo519.mes
+B data/Field/Demo/demo520/demo520.mes
+B data/Field/Demo/demo522/demo522.mes
+B data/Field/Demo/demo523/demo523.mes
+B data/Field/Demo/demo524/demo524.mes
+B data/Field/Demo/demo526/demo526.mes
+B data/Field/Demo/demo527/demo527.mes
+B data/Field/Demo/demo528/demo528.mes
+B data/Field/Demo/demo529/demo529.mes
+B data/Field/Demo/demo532/demo532.mes
+B data/Field/Demo/demo600/demo600.mes
+B data/Field/Demo/demo602/demo602.mes
+B data/Field/Demo/demo606/demo606.mes
+B data/Field/Demo/demo608/demo608.mes
+B data/Field/Demo/demo610/demo610.mes
+B data/Field/Demo/demo611/demo611.mes
+B data/Field/Demo/demo612/demo612.mes
+B data/Field/Demo/demo613/demo613.mes
+B data/Field/Demo/demo615/demo615.mes
+B data/Field/Demo/demo616/demo616.mes
+B data/Field/Demo/demo617/demo617.mes
+B data/Field/Demo/demo618/demo618.mes
+B data/Field/Demo/demo622/demo622.mes
+B data/Field/Demo/demo623/demo623.mes
+B data/Field/Demo/demo624/demo624.mes
+B data/Field/Demo/demo625/demo625.mes
+B data/Field/Demo/demo626/demo626.mes
+B data/Field/Demo/demo628/demo628.mes
+B data/Field/Demo/demo631/demo631.mes
+B data/Field/Demo/demo632/demo632.mes
+B data/Field/Demo/demo635/demo635.mes
+B data/Field/Demo/demo637/demo637.mes
+B data/Field/Demo/demo638/demo638.mes
+B data/Field/Demo/demo639/demo639.mes
+B data/Field/Demo/demo641/demo641.mes
+B data/Field/Demo/demo642/demo642.mes
+B data/Field/Demo/demo646/demo646.mes
+B data/Field/Demo/demo652/demo652.mes
+B data/Field/Demo/demo800/demo800.mes
+B data/Field/Demo/demo801/demo801.mes
+B data/Field/Demo/demo802/demo802.mes
+B data/Field/Demo/demo803/demo803.mes
+B data/Field/Demo/demo804/demo804.mes
+B data/Field/Demo/demo805/demo805.mes
+B data/Field/Demo/demo807/demo807.mes
+B data/Field/Demo/demo809/demo809.mes
+B data/Field/Demo/demo810/demo810.mes
+B data/Field/Demo/demo811/demo811.mes
+B data/Field/Demo/demo812/demo812.mes
+B data/Field/Demo/demo814/demo814.mes
+B data/Field/Demo/demo816/demo816.mes
+B data/Field/Demo/demo818/demo818.mes
+B data/Field/Demo/demo819/demo819.mes
+B data/Field/Demo/demo820/demo820.mes
+B data/Field/Demo/demo821/demo821.mes
+B data/Field/Demo/demo824/demo824.mes
+B data/Field/Demo/demo825/demo825.mes
+B data/Field/Demo/demo826/demo826.mes
+B data/Field/Demo/demo827/demo827.mes
+B data/Field/Demo/demo828/demo828.mes
+B data/Field/Demo/demo829/demo829.mes
+B data/Field/Demo/demo831/demo831.mes
+B data/Field/Demo/demo833/demo833.mes
+B data/Field/Demo/demo835/demo835.mes
+B data/Field/Demo/demo850/demo850.mes
+B data/Field/Demo/demo851/demo851.mes
+B data/Field/Demo/demo900/demo900.mes
+B data/Field/Demo/demo901/demo901.mes
+B data/Field/Demo/demo903/demo903.mes
+B data/Field/Demo/demo905/demo905.mes
+B data/Field/Demo/demo906/demo906.mes
+B data/Field/Demo/demo907/demo907.mes
+B data/Field/Demo/demo908/demo908.mes
+B data/Field/Demo/demo909/demo909.mes
+B data/Field/Demo/demo910/demo910.mes
+B data/Field/Demo/demo911/demo911.mes
+B data/Field/Demo/demo912/demo912.mes
+B data/Field/Demo/demo914/demo914.mes
+B data/Field/Demo/demo915/demo915.mes
+B data/Field/Demo/demo918/demo918.mes
+B data/Field/Demo/demo919/demo919.mes
+B data/Field/Demo/demo920/demo920.mes
+B data/Field/Demo/demo921/demo921.mes
+B data/Field/Demo/demo923/demo923.mes
+B data/Field/Demo/demo926/demo926.mes
+B data/Field/Demo/demo928/demo928.mes
+B data/Field/Demo/demo930/demo930.mes
+B data/Field/Demo/demo932/demo932.mes
+B data/Field/Demo/demo933/demo933.mes
+B data/Field/Demo/demo934/demo934.mes
+B data/Field/Demo/demo935/demo935.mes
+B data/Field/Demo/demo936/demo936.mes
+B data/Field/Demo/demo937/demo937.mes
+B data/Field/Demo/demo938/demo938.mes
+B data/Field/Demo/demo939/demo939.mes
+B data/Field/Demo/demo940/demo940.mes
+B data/Field/Demo/demo941/demo941.mes
+B data/Field/Demo/demo942/demo942.mes
+B data/Field/Demo/demo943/demo943.mes
+B data/Field/Demo/demo944/demo944.mes
+B data/Field/Demo/demo945/demo945.mes
+B data/Field/Demo/demo946/demo946.mes
+B data/Field/Demo/demo947/demo947.mes
+B data/Field/Demo/demo949/demo949.mes
+B data/Field/Demo/demo951/demo951.mes
+B data/Field/Demo/demo957/demo957.mes
+B data/Field/Demo/demo958/demo958.mes
+B data/Field/Demo/demo976/demo976.mes
+B data/Field/Demo/demo977/demo977.mes
+B data/Field/Demo/demo980/demo980.mes
 U data/Font/break_font.bffnt
 U data/Font/break_font_L.bffnt
 B data/Layout/NaviMap/A00_00.arc
@@ -124,7 +349,7 @@ B data/Message/AreaMessage.mes
 U data/Message/BattleEventMessage.mes
 B data/Message/BattleResultMessage.mes
 U data/Message/BossGuideMessage.mes
-B data/Message/CharMakeMenuMessage.mes
+U data/Message/CharMakeMenuMessage.mes
 B data/Message/CouplingSearch.mes
 B data/Message/CrackMessage.mes
 B data/Message/DiaryMessage.mes
@@ -137,7 +362,7 @@ U data/Message/FeatFndMessage.mes
 U data/Message/FeatHelpMessage.mes
 B data/Message/FieldAthleticsMessage.mes
 B data/Message/FieldAuraMessage.mes
-B data/Message/FieldConnectiveMessage.mes
+U data/Message/FieldConnectiveMessage.mes
 B data/Message/FieldLuckyMessage.mes
 B data/Message/FieldMessage.mes
 B data/Message/FlightMessage.mes
@@ -163,7 +388,6 @@ B data/Message/MapMessage.mes
 U data/Message/MenuMessage.mes
 U data/Message/MonsterKindMessage.mes
 U data/Message/MonsterTriviaMessage.mes
-B data/Message/NameMessage.mes
 B data/Message/PartnerMessage.mes
 B data/Message/ProfileBgName.mes
 B data/Message/RaSearchMessage.mes
@@ -179,6 +403,7 @@ B data/Message/StealthBoxMessage.mes
 U data/Message/TalkNameMessage.mes
 U data/Message/TrophyMessage.mes
 B data/Message/TrophyName.mes
+B data/Parameter/RaceRankParam.tp
 B data/Script/Field/Demo/demo001/demo001.mes
 B data/Script/Field/Demo/demo006/demo006.mes
 B data/Script/Field/Demo/demo007/demo007.mes
@@ -458,37 +683,81 @@ B data/Script/Field/Demo/demo990/demo990.mes
 B data/Script/Field/Demo/demo991/demo991.mes
 B data/Script/Field/Demo/demo992/demo992.mes
 B data/Script/Field/Demo/demo993/demo993.mes
-B data/Script/Field/Event/A00_00/A00_00.mes
+U data/Script/Field/Event/A00_00/A00_00.bin
+U data/Script/Field/Event/A00_00/A00_00.mes
+U data/Script/Field/Event/A00_00/A00_00.nut
+U data/Script/Field/Event/A00_00/A00_00_DISC.nut
 U data/Script/Field/Event/A01_00/A01_00.mes
-B data/Script/Field/Event/A01_01/A01_01.mes
+U data/Script/Field/Event/A01_01/A01_01.bin
+U data/Script/Field/Event/A01_01/A01_01.mes
+U data/Script/Field/Event/A01_01/A01_01.nut
 U data/Script/Field/Event/A01_02/A01_02.mes
-B data/Script/Field/Event/A02_00/A02_00.mes
-B data/Script/Field/Event/A03_00/A03_00.mes
-B data/Script/Field/Event/A03_01/A03_01.mes
-B data/Script/Field/Event/A04_00/A04_00.mes
-B data/Script/Field/Event/C00_00/C00_00.mes
+U data/Script/Field/Event/A02_00/A02_00.bin
+U data/Script/Field/Event/A02_00/A02_00.mes
+U data/Script/Field/Event/A02_00/A02_00.nut
+U data/Script/Field/Event/A02_00/A02_00_DISC.nut
+U data/Script/Field/Event/A03_00/A03_00.bin
+U data/Script/Field/Event/A03_00/A03_00.mes
+U data/Script/Field/Event/A03_00/A03_00.nut
+U data/Script/Field/Event/A03_00/A03_00_DISC.nut
+U data/Script/Field/Event/A03_01/A03_01.bin
+U data/Script/Field/Event/A03_01/A03_01.mes
+U data/Script/Field/Event/A03_01/A03_01.nut
+U data/Script/Field/Event/A03_01/A03_01_DISC.nut
+U data/Script/Field/Event/A04_00/A04_00.bin
+U data/Script/Field/Event/A04_00/A04_00.mes
+U data/Script/Field/Event/A04_00/A04_00.nut
+U data/Script/Field/Event/C00_00/C00_00.bin
+U data/Script/Field/Event/C00_00/C00_00.mes
+U data/Script/Field/Event/C00_00/C00_00.nut
 B data/Script/Field/Event/C00_01/C00_01.mes
-B data/Script/Field/Event/C00_02/C00_02.mes
-B data/Script/Field/Event/C00_03/C00_03.mes
-B data/Script/Field/Event/D00_00/D00_00.mes
-B data/Script/Field/Event/D01_00/D01_00.mes
-B data/Script/Field/Event/D02_00/D02_00.mes
-B data/Script/Field/Event/D02_01/D02_01.mes
-B data/Script/Field/Event/D02_02/D02_02.mes
-B data/Script/Field/Event/D02_03/D02_03.mes
+U data/Script/Field/Event/C00_02/C00_02.bin
+U data/Script/Field/Event/C00_02/C00_02.mes
+U data/Script/Field/Event/C00_02/C00_02.nut
+U data/Script/Field/Event/C00_03/C00_03.bin
+U data/Script/Field/Event/C00_03/C00_03.mes
+U data/Script/Field/Event/C00_03/C00_03.nut
+U data/Script/Field/Event/D00_00/D00_00.bin
+U data/Script/Field/Event/D00_00/D00_00.mes
+U data/Script/Field/Event/D00_00/D00_00.nut
+U data/Script/Field/Event/D01_00/D01_00.bin
+U data/Script/Field/Event/D01_00/D01_00.mes
+U data/Script/Field/Event/D01_00/D01_00.nut
+U data/Script/Field/Event/D02_00/D02_00.bin
+U data/Script/Field/Event/D02_00/D02_00.mes
+U data/Script/Field/Event/D02_00/D02_00.nut
+U data/Script/Field/Event/D02_01/D02_01.bin
+U data/Script/Field/Event/D02_01/D02_01.mes
+U data/Script/Field/Event/D02_01/D02_01.nut
+U data/Script/Field/Event/D02_02/D02_02.bin
+U data/Script/Field/Event/D02_02/D02_02.mes
+U data/Script/Field/Event/D02_02/D02_02.nut
+U data/Script/Field/Event/D02_03/D02_03.bin
+U data/Script/Field/Event/D02_03/D02_03.mes
+U data/Script/Field/Event/D02_03/D02_03.nut
 B data/Script/Field/Event/D02_04/D02_04.mes
 B data/Script/Field/Event/D02_05/D02_05.mes
 B data/Script/Field/Event/D02_06/D02_06.mes
 B data/Script/Field/Event/D02_07/D02_07.mes
-B data/Script/Field/Event/D02_08/D02_08.mes
+U data/Script/Field/Event/D02_08/D02_08.bin
+U data/Script/Field/Event/D02_08/D02_08.mes
+U data/Script/Field/Event/D02_08/D02_08.nut
 B data/Script/Field/Event/D02_09/D02_09.mes
 B data/Script/Field/Event/D02_10/D02_10.mes
 B data/Script/Field/Event/D02_11/D02_11.mes
-B data/Script/Field/Event/D02_12/D02_12.mes
+U data/Script/Field/Event/D02_12/D02_12.bin
+U data/Script/Field/Event/D02_12/D02_12.mes
+U data/Script/Field/Event/D02_12/D02_12.nut
 B data/Script/Field/Event/D02_13/D02_13.mes
-B data/Script/Field/Event/D02_14/D02_14.mes
-B data/Script/Field/Event/D02_15/D02_15.mes
-B data/Script/Field/Event/D02_16/D02_16.mes
+U data/Script/Field/Event/D02_14/D02_14.bin
+U data/Script/Field/Event/D02_14/D02_14.mes
+U data/Script/Field/Event/D02_14/D02_14.nut
+U data/Script/Field/Event/D02_15/D02_15.bin
+U data/Script/Field/Event/D02_15/D02_15.mes
+U data/Script/Field/Event/D02_15/D02_15.nut
+U data/Script/Field/Event/D02_16/D02_16.bin
+U data/Script/Field/Event/D02_16/D02_16.mes
+U data/Script/Field/Event/D02_16/D02_16.nut
 B data/Script/Field/Event/D02_17/D02_17.mes
 B data/Script/Field/Event/D02_18/D02_18.mes
 B data/Script/Field/Event/D02_19/D02_19.mes
@@ -501,79 +770,196 @@ B data/Script/Field/Event/D02_25/D02_25.mes
 B data/Script/Field/Event/D02_26/D02_26.mes
 B data/Script/Field/Event/D02_27/D02_27.mes
 B data/Script/Field/Event/D02_28/D02_28.mes
-B data/Script/Field/Event/D02_29/D02_29.mes
+U data/Script/Field/Event/D02_29/D02_29.bin
+U data/Script/Field/Event/D02_29/D02_29.mes
+U data/Script/Field/Event/D02_29/D02_29.nut
 B data/Script/Field/Event/D02_30/D02_30.mes
 B data/Script/Field/Event/D02_31/D02_31.mes
 B data/Script/Field/Event/D02_32/D02_32.mes
 B data/Script/Field/Event/D02_33/D02_33.mes
 B data/Script/Field/Event/D02_34/D02_34.mes
-B data/Script/Field/Event/D02_35/D02_35.mes
+U data/Script/Field/Event/D02_35/D02_35.bin
+U data/Script/Field/Event/D02_35/D02_35.mes
+U data/Script/Field/Event/D02_35/D02_35.nut
 U data/Script/Field/Event/D02_36/D02_36.bin
 U data/Script/Field/Event/D02_36/D02_36.mes
 U data/Script/Field/Event/D02_36/D02_36.nut
-B data/Script/Field/Event/E00_00/E00_00.mes
-B data/Script/Field/Event/E00_01/E00_01.mes
+U data/Script/Field/Event/E00_00/E00_00.bin
+U data/Script/Field/Event/E00_00/E00_00.mes
+U data/Script/Field/Event/E00_00/E00_00.nut
+U data/Script/Field/Event/E00_01/E00_01.bin
+U data/Script/Field/Event/E00_01/E00_01.mes
+U data/Script/Field/Event/E00_01/E00_01.nut
 U data/Script/Field/Event/EventCommon.mes
-B data/Script/Field/Event/G00_00/G00_00.mes
-B data/Script/Field/Event/G01_00/G01_00.mes
-B data/Script/Field/Event/G02_00/G02_00.mes
-B data/Script/Field/Event/G02_01/G02_01.mes
-B data/Script/Field/Event/G03_00/G03_00.mes
-B data/Script/Field/Event/H00_00/H00_00.mes
+U data/Script/Field/Event/G00_00/G00_00.bin
+U data/Script/Field/Event/G00_00/G00_00.mes
+U data/Script/Field/Event/G00_00/G00_00.nut
+U data/Script/Field/Event/G00_00/G00_00_DISC.nut
+U data/Script/Field/Event/G01_00/G01_00.bin
+U data/Script/Field/Event/G01_00/G01_00.mes
+U data/Script/Field/Event/G01_00/G01_00.nut
+U data/Script/Field/Event/G02_00/G02_00.bin
+U data/Script/Field/Event/G02_00/G02_00.mes
+U data/Script/Field/Event/G02_00/G02_00.nut
+U data/Script/Field/Event/G02_00/G02_00_DISC.nut
+U data/Script/Field/Event/G02_01/G02_01.bin
+U data/Script/Field/Event/G02_01/G02_01.mes
+U data/Script/Field/Event/G02_01/G02_01.nut
+U data/Script/Field/Event/G02_01/G02_01_DISC.nut
+U data/Script/Field/Event/G03_00/G03_00.bin
+U data/Script/Field/Event/G03_00/G03_00.mes
+U data/Script/Field/Event/G03_00/G03_00.nut
+U data/Script/Field/Event/H00_00/H00_00.bin
+U data/Script/Field/Event/H00_00/H00_00.mes
+U data/Script/Field/Event/H00_00/H00_00.nut
+U data/Script/Field/Event/H00_00/H00_00_DISC.nut
 U data/Script/Field/Event/H01_00/H01_00.bin
 U data/Script/Field/Event/H01_00/H01_00.mes
 U data/Script/Field/Event/H01_00/H01_00.nut
-B data/Script/Field/Event/H02_00/H02_00.mes
-B data/Script/Field/Event/H03_00/H03_00.mes
-B data/Script/Field/Event/I00_00/I00_00.mes
-B data/Script/Field/Event/I01_00/I01_00.mes
+U data/Script/Field/Event/H02_00/H02_00.bin
+U data/Script/Field/Event/H02_00/H02_00.mes
+U data/Script/Field/Event/H02_00/H02_00.nut
+U data/Script/Field/Event/H03_00/H03_00.bin
+U data/Script/Field/Event/H03_00/H03_00.mes
+U data/Script/Field/Event/H03_00/H03_00.nut
+U data/Script/Field/Event/I00_00/I00_00.mes
+U data/Script/Field/Event/I01_00/I01_00.mes
 B data/Script/Field/Event/I01_01/I01_01.mes
 B data/Script/Field/Event/I02_00/I02_00.mes
-B data/Script/Field/Event/I02_02/I02_02.mes
-B data/Script/Field/Event/I03_00/I03_00.mes
-B data/Script/Field/Event/L00_00/L00_00.mes
-B data/Script/Field/Event/O00_02/O00_02.mes
-B data/Script/Field/Event/O00_03/O00_03.mes
-B data/Script/Field/Event/O00_10/O00_10.mes
-B data/Script/Field/Event/O00_11/O00_11.mes
-B data/Script/Field/Event/O00_12/O00_12.mes
-B data/Script/Field/Event/O01_00/O01_00.mes
-B data/Script/Field/Event/O04_00/O04_00.mes
-B data/Script/Field/Event/S00_00/S00_00.mes
-B data/Script/Field/Event/S01_00/S01_00.mes
-B data/Script/Field/Event/S02_00/S02_00.mes
-B data/Script/Field/Event/S02_01/S02_01.mes
-B data/Script/Field/Event/S02_02/S02_02.mes
-B data/Script/Field/Event/S02_03/S02_03.mes
-B data/Script/Field/Event/S02_04/S02_04.mes
-B data/Script/Field/Event/S03_00/S03_00.mes
+U data/Script/Field/Event/I02_02/I02_02.bin
+U data/Script/Field/Event/I02_02/I02_02.mes
+U data/Script/Field/Event/I02_02/I02_02.nut
+U data/Script/Field/Event/I02_02/I02_02_DISC.nut
+U data/Script/Field/Event/I03_00/I03_00.bin
+U data/Script/Field/Event/I03_00/I03_00.mes
+U data/Script/Field/Event/I03_00/I03_00.nut
+U data/Script/Field/Event/L00_00/L00_00.bin
+U data/Script/Field/Event/L00_00/L00_00.mes
+U data/Script/Field/Event/L00_00/L00_00.nut
+U data/Script/Field/Event/O00_02/O00_02.bin
+U data/Script/Field/Event/O00_02/O00_02.mes
+U data/Script/Field/Event/O00_02/O00_02.nut
+U data/Script/Field/Event/O00_03/O00_03.bin
+U data/Script/Field/Event/O00_03/O00_03.mes
+U data/Script/Field/Event/O00_03/O00_03.nut
+U data/Script/Field/Event/O00_10/O00_10.bin
+U data/Script/Field/Event/O00_10/O00_10.mes
+U data/Script/Field/Event/O00_10/O00_10.nut
+U data/Script/Field/Event/O00_11/O00_11.bin
+U data/Script/Field/Event/O00_11/O00_11.mes
+U data/Script/Field/Event/O00_11/O00_11.nut
+U data/Script/Field/Event/O00_12/O00_12.bin
+U data/Script/Field/Event/O00_12/O00_12.mes
+U data/Script/Field/Event/O00_12/O00_12.nut
+U data/Script/Field/Event/O01_00/O01_00.bin
+U data/Script/Field/Event/O01_00/O01_00.mes
+U data/Script/Field/Event/O01_00/O01_00.nut
+U data/Script/Field/Event/O04_00/O04_00.bin
+U data/Script/Field/Event/O04_00/O04_00.mes
+U data/Script/Field/Event/O04_00/O04_00_DISC.nut
+U data/Script/Field/Event/S00_00/S00_00.bin
+U data/Script/Field/Event/S00_00/S00_00.mes
+U data/Script/Field/Event/S00_00/S00_00.nut
+U data/Script/Field/Event/S00_00/S00_00_DISC.nut
+U data/Script/Field/Event/S01_00/S01_00.bin
+U data/Script/Field/Event/S01_00/S01_00.mes
+U data/Script/Field/Event/S01_00/S01_00.nut
+U data/Script/Field/Event/S02_00/S02_00.bin
+U data/Script/Field/Event/S02_00/S02_00.mes
+U data/Script/Field/Event/S02_00/S02_00.nut
+U data/Script/Field/Event/S02_00/S02_00_DISC.nut
+U data/Script/Field/Event/S02_01/S02_01.bin
+U data/Script/Field/Event/S02_01/S02_01.mes
+U data/Script/Field/Event/S02_01/S02_01.nut
+U data/Script/Field/Event/S02_01/S02_01_DISC.nut
+U data/Script/Field/Event/S02_02/S02_02.bin
+U data/Script/Field/Event/S02_02/S02_02.mes
+U data/Script/Field/Event/S02_02/S02_02.nut
+U data/Script/Field/Event/S02_02/S02_02_DISC.nut
+U data/Script/Field/Event/S02_03/S02_03.bin
+U data/Script/Field/Event/S02_03/S02_03.mes
+U data/Script/Field/Event/S02_03/S02_03.nut
+U data/Script/Field/Event/S02_03/S02_03_DISC.nut
+U data/Script/Field/Event/S02_04/S02_04.bin
+U data/Script/Field/Event/S02_04/S02_04.mes
+U data/Script/Field/Event/S02_04/S02_04.nut
+U data/Script/Field/Event/S02_04/S02_04_DISC.nut
+U data/Script/Field/Event/S03_00/S03_00.bin
+U data/Script/Field/Event/S03_00/S03_00.mes
+U data/Script/Field/Event/S03_00/S03_00.nut
 B data/Script/Field/Event/T00_00/T00_00.mes
-B data/Script/Field/Event/T03_00/T03_00.mes
+U data/Script/Field/Event/T03_00/T03_00.bin
+U data/Script/Field/Event/T03_00/T03_00.mes
+U data/Script/Field/Event/T03_00/T03_00.nut
 B data/Script/Field/Event/T05_00/T05_00.mes
-B data/Script/Field/Event/T06_00/T06_00.mes
-B data/Script/Field/Event/U00_00/U00_00.mes
-B data/Script/Field/Event/V00_00/V00_00.mes
-B data/Script/Field/Event/V01_00/V01_00.mes
-B data/Script/Field/Event/V02_00/V02_00.mes
-B data/Script/Field/Event/V02_01/V02_01.mes
-B data/Script/Field/Event/V03_00/V03_00.mes
-B data/Script/Field/Event/W00_00/W00_00.mes
-B data/Script/Field/Event/Z00_00/Z00_00.mes
+U data/Script/Field/Event/T06_00/T06_00.bin
+U data/Script/Field/Event/T06_00/T06_00.mes
+U data/Script/Field/Event/T06_00/T06_00.nut
+U data/Script/Field/Event/U00_00/U00_00.bin
+U data/Script/Field/Event/U00_00/U00_00.mes
+U data/Script/Field/Event/U00_00/U00_00.nut
+U data/Script/Field/Event/V00_00/V00_00.bin
+U data/Script/Field/Event/V00_00/V00_00.mes
+U data/Script/Field/Event/V00_00/V00_00.nut
+U data/Script/Field/Event/V00_00/V00_00_DISC.nut
+U data/Script/Field/Event/V01_00/V01_00.bin
+U data/Script/Field/Event/V01_00/V01_00.mes
+U data/Script/Field/Event/V01_00/V01_00.nut
+U data/Script/Field/Event/V02_00/V02_00.bin
+U data/Script/Field/Event/V02_00/V02_00.mes
+U data/Script/Field/Event/V02_00/V02_00.nut
+U data/Script/Field/Event/V02_00/V02_00_DISC.nut
+U data/Script/Field/Event/V02_01/V02_01.bin
+U data/Script/Field/Event/V02_01/V02_01.mes
+U data/Script/Field/Event/V02_01/V02_01.nut
+U data/Script/Field/Event/V03_00/V03_00.bin
+U data/Script/Field/Event/V03_00/V03_00.mes
+U data/Script/Field/Event/V03_00/V03_00.nut
+U data/Script/Field/Event/W00_00/W00_00.bin
+U data/Script/Field/Event/W00_00/W00_00.mes
+U data/Script/Field/Event/W00_00/W00_00.nut
+U data/Script/Field/Event/Z00_00/Z00_00.bin
+U data/Script/Field/Event/Z00_00/Z00_00.mes
+U data/Script/Field/Event/Z00_00/Z00_00.nut
 U data/Script/Field/Event/Z01_00/Z01_00.mes
-B data/Script/Field/Event/Z02_00/Z02_00.mes
-B data/Script/Field/Event/Z02_01/Z02_01.mes
-B data/Script/Field/Event/Z02_02/Z02_02.mes
-B data/Script/Field/Event/Z02_03/Z02_03.mes
-B data/Script/Field/Event/Z02_04/Z02_04.mes
-B data/Script/Field/Event/Z02_05/Z02_05.mes
-B data/Script/Field/Event/Z02_06/Z02_06.mes
+U data/Script/Field/Event/Z02_00/Z02_00.bin
+U data/Script/Field/Event/Z02_00/Z02_00.mes
+U data/Script/Field/Event/Z02_00/Z02_00.nut
+U data/Script/Field/Event/Z02_01/Z02_01.bin
+U data/Script/Field/Event/Z02_01/Z02_01.mes
+U data/Script/Field/Event/Z02_01/Z02_01.nut
+U data/Script/Field/Event/Z02_02/Z02_02.bin
+U data/Script/Field/Event/Z02_02/Z02_02.mes
+U data/Script/Field/Event/Z02_02/Z02_02.nut
+U data/Script/Field/Event/Z02_03/Z02_03.bin
+U data/Script/Field/Event/Z02_03/Z02_03.mes
+U data/Script/Field/Event/Z02_03/Z02_03.nut
+U data/Script/Field/Event/Z02_04/Z02_04.bin
+U data/Script/Field/Event/Z02_04/Z02_04.mes
+U data/Script/Field/Event/Z02_04/Z02_04.nut
+U data/Script/Field/Event/Z02_05/Z02_05.bin
+U data/Script/Field/Event/Z02_05/Z02_05.mes
+U data/Script/Field/Event/Z02_05/Z02_05.nut
+U data/Script/Field/Event/Z02_06/Z02_06.bin
+U data/Script/Field/Event/Z02_06/Z02_06.mes
+U data/Script/Field/Event/Z02_06/Z02_06.nut
 B data/Script/Field/Event/Z02_07/Z02_07.mes
 B data/Script/Field/Event/Z02_08/Z02_08.mes
-B data/Script/Field/Event/Z02_09/Z02_09.mes
-B data/Script/Field/Event/Z04_00/Z04_00.mes
-B data/Script/Field/Event/Z04_01/Z04_01.mes
-B data/Script/Field/Event/Z04_02/Z04_02.mes
-B data/Script/Field/Event/Z04_03/Z04_03.mes
+U data/Script/Field/Event/Z02_09/Z02_09.bin
+U data/Script/Field/Event/Z02_09/Z02_09.mes
+U data/Script/Field/Event/Z02_09/Z02_09.nut
+U data/Script/Field/Event/Z04_00/Z04_00.bin
+U data/Script/Field/Event/Z04_00/Z04_00.mes
+U data/Script/Field/Event/Z04_00/Z04_00.nut
+U data/Script/Field/Event/Z04_01/Z04_01.bin
+U data/Script/Field/Event/Z04_01/Z04_01.mes
+U data/Script/Field/Event/Z04_01/Z04_01.nut
+U data/Script/Field/Event/Z04_02/Z04_02.bin
+U data/Script/Field/Event/Z04_02/Z04_02.mes
+U data/Script/Field/Event/Z04_02/Z04_02.nut
+U data/Script/Field/Event/Z04_03/Z04_03.bin
+U data/Script/Field/Event/Z04_03/Z04_03.mes
+U data/Script/Field/Event/Z04_03/Z04_03.nut
 B data/Script/Field/Event/Z99_00/Z99_00.mes
 '@
 
@@ -697,7 +1083,7 @@ function Get-RomFsIndex {
 
 $Created = $null
 try {
-    Write-Host "DQMJ3P Luma folder builder (v2.23)"
+    Write-Host "DQMJ3P Luma folder builder (v2.25)"
     $Base = Find-Input $Base $BaseName 'base'
     $Update = Find-Input $Update $UpdName 'update'
     if (-not $Out) { $Out = Join-Path $Here 'DQMJ3P_luma' }
@@ -710,13 +1096,15 @@ try {
     Write-Host "Checking the base CIA (1.6 GB, this can take a minute)..."
     $len = (Get-Item -LiteralPath $Base).Length
     if ($len -ne $BaseSize) { Stop-Script 1 ("Wrong base file: it is {0:N0} bytes, the patched English base CIA is {1:N0}." -f $len, $BaseSize) }
-    if ((Get-FileSha $Base) -ne $BaseSha) { Stop-Script 1 "Wrong base file: SHA-256 does not match the v2.23 base CIA. Patch it again from your decrypted cartridge dump." }
+    $sha = Get-FileSha $Base
+    if ($OldBaseSha -contains $sha) { Stop-Script 1 "That is an older base (v2.21 to v2.24). Patch the base again with v2.25, then use that CIA here." }
+    if ($sha -ne $BaseSha) { Stop-Script 1 "Wrong base file: SHA-256 does not match the v2.25 base CIA. Patch it again from your decrypted cartridge dump." }
     Write-Host "Checking the update CIA..."
     $len = (Get-Item -LiteralPath $Update).Length
-    if ($len -ne $UpdSize) { Stop-Script 1 ("Wrong update file: it is {0:N0} bytes, the patched English update CIA is {1:N0}." -f $len, $UpdSize) }
+    if ($len -ne $UpdSize) { Stop-Script 1 ("Wrong update file: it is {0:N0} bytes, the patched v2.25 update CIA is {1:N0}. If it is from an older version, patch the update again with v2.25." -f $len, $UpdSize) }
     $sha = Get-FileSha $Update
-    if ($OldUpdSha -contains $sha) { Stop-Script 1 "That is an older update (v2.21 or v2.22). Patch the update again with v2.23, install it, then use that CIA here." }
-    if ($sha -ne $UpdSha) { Stop-Script 1 "Wrong update file: SHA-256 does not match the v2.23 update CIA." }
+    if ($OldUpdSha -contains $sha) { Stop-Script 1 "That is an older update (v2.21 to v2.24). Patch the update again with v2.25, install it, then use that CIA here." }
+    if ($sha -ne $UpdSha) { Stop-Script 1 "Wrong update file: SHA-256 does not match the v2.25 update CIA." }
 
     $ips = [Convert]::FromBase64String($IpsBase64)
     if ((Get-BytesSha $ips) -ne $IpsSha) { Stop-Script 1 "This script is damaged (code patch check failed). Download it again." }
