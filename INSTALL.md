@@ -49,7 +49,7 @@ The base one needs about 2 GB of free RAM. Check both outputs against the [SHA-2
 
 ## On Linux
 
-The walkthrough in the [README](README.md#install) leans on two Windows tools. Neither is special. All the patches need is the base decrypted to a `.cci` of exactly 1,591,599,104 bytes, the update decrypted to a `.cia` of exactly 15,725,568 bytes, and xdelta3.
+The walkthrough in the [README](README.md#install) leans on two Windows tools. You don't need either of them here. All the patches need is the base decrypted to a `.cci` of exactly 1,591,599,104 bytes, the update decrypted to a `.cia` of exactly 15,725,568 bytes, and xdelta3.
 
 Dumping doesn't change: pull both titles off the 3DS with GodMode9 as **encrypted** CIAs, no decrypt and no trim. Everything below happens on the PC.
 
@@ -64,7 +64,7 @@ Dumping doesn't change: pull both titles off the 3DS with GodMode9 as **encrypte
    ```
    rom-converto ctr convert "<decrypted base>.cia"
    ```
-   - **Turn trimming ON.** Without it the output is around 2.1 GB instead of 1,591,599,104 bytes.
+   - **Turn trimming on in rom-converto for this step.** This isn't GodMode9's trim, which you still leave off. Without it the output is around 2.1 GB instead of 1,591,599,104 bytes.
    - Run `rom-converto ctr --help` if that doesn't match your build. Its flags move between releases and the help output is the authority, not this page.
    - oho walked this route on Fedora 44 for v2.4 and reproduced that version's hashes, using the GUI AppImage build rather than the CLI, and had to tick the trim option there.
 5. **Check both sizes before going further:** base `.cci` exactly 1,591,599,104, update `.cia` exactly 15,725,568. A larger `.cci` is very likely padded out to a card size; the patch needs the file without that padding, a 16 KiB header followed by the CIA's two contents back to back. If yours is larger, go back and turn trimming on.
@@ -72,7 +72,7 @@ Dumping doesn't change: pull both titles off the 3DS with GodMode9 as **encrypte
 7. Check what came out: `sha256sum DQMJ3P-base-fixed-0.1.0.cia DQMJ3P-update-fixed-3.4.0.cia`.
 8. Copy both to the SD card, open FBI, install the base first and then the update.
 
-Fair warning on step 4: these patches were built and checked on Windows. The size in step 5 is what tells you whether it worked. If rom-converto won't give you a `.cci` of the right length, both Windows tools run under Wine, and that's the same code path everyone else uses.
+I built and checked these patches on Windows only. Step 5 catches a wrong size, but only the hashes in step 7 tell you it worked, so compare both hashes with the [README](README.md#file-sizes-and-hashes) before you install. If rom-converto won't give you a `.cci` of the right length, both Windows tools run under Wine, and that's the same code path everyone else uses.
 
 ## <a name="check-both-went-on"></a>Verify both patches are installed
 
@@ -102,7 +102,7 @@ If you made a Luma folder, it shows the old text over both CIAs, so delete it, b
 
 - **It's usually the dump.** If it stops with a checksum mismatch, go back to how you dumped. Both have to be encrypted dumps decrypted on the PC, not decrypted or trimmed by GodMode9.
 - **"File open failed" usually means the path is too long, not that your dump is bad.** The patcher can't open a file when its folders and filename add up to more than about 260 characters. Move everything to a folder like `C:\dqm-patch`, shorten long filenames, and run it again. If it still fails, a file is missing: extract the patches zip again and check that both decrypted files are there.
-- **The base is the file people get wrong.** If yours isn't 1,591,612,416 bytes it's a repack or a build with the update already merged in, and no patch can bridge that. There is only one correct Japanese base. A cartridge dump made as [described above](#dumping-from-a-cartridge) comes out at this same size, so if yours came from a cartridge and the size is off, run the checker below before giving up.
+- **The base is the file people get wrong.** The encrypted `.cia` from GodMode9 should be 1,591,612,416 bytes, and the decrypted `.cci` 1,591,599,104. Any other size usually means a repack or a build with the update already merged in, and the patch won't take those. There is only one correct Japanese base. If yours came from a [cartridge](#dumping-from-a-cartridge) and its `.cci` is bigger, patch it anyway. If the size is off in any other way, run the checker below before giving up.
 - **Not sure your base dump is right?** [`tools/DQMJ3P_source_check.ps1`](tools/DQMJ3P_source_check.ps1) in the GitHub repo reads your decrypted `.cci` and ends with VERDICT: MATCH, or says which part of the file differs. It doesn't change or send anything. Put it next to the `.cci`, click the folder's address bar in Explorer, type powershell and press Enter, and run:
 
   ```
@@ -110,7 +110,7 @@ If you made a Luma folder, it shows the old text over both CIAs, so delete it, b
   ```
 
   Right clicking the script and picking Run with PowerShell can close the window straight away, because Windows asks first whether to allow scripts. The command above skips that question for this one run.
-- **Yes, the base patch turns a `.cci` into a `.cia`.** That's deliberate: the decryptor produces a `.cci` for game titles, and a `.cia` is what installs.
+- **The base patch turns a `.cci` into a `.cia`.** The decryptor produces a `.cci` for game titles, and a `.cia` is what installs.
 - **Your decrypted files won't have the same SHA-256 as mine, and that's fine.** The decryptor writes random bytes into everything it makes (a card seed in the `.cci`, ticket bytes in the update `.cia`), and dumps from different places carry different tickets. Since v2.4 the patches don't depend on any of that. v2.3 and earlier did, which is why the update patch failed for some people.
 - **Which build of the decryptor you use makes no difference.** Its `.cci` is a 16 KiB header followed by the CIA's two contents back to back with no padding, and both sizes are recorded inside the CIA, so the same `.cia` always comes out the same length from any build of it.
 - **Don't force a mismatch with `-n`.** That builds a CIA with the wrong bytes in it. Both patches were proven to give exactly the CIAs in the [README's table](README.md#file-sizes-and-hashes) from a fresh decrypt and from copies whose header bytes (card seed, certificates, ticket, TMD) were overwritten with random data, and the base patch also from copies with the header areas a cartridge dump can change overwritten the same way, so a mismatch means the source is wrong.

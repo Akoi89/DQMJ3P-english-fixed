@@ -77,7 +77,7 @@ The [full list of fixes](FIXES.md) goes into more detail, and the [changelog](RE
 
 - A modded 3DS with GodMode9 and FBI. You have both if you followed the usual modding guide.
 - The Japanese game (CTR-P-BDQJ) and its Ver.1.3 update (CTR-U-BDQJ), dumped from your 3DS as **encrypted** CIAs. A [cartridge](INSTALL.md#dumping-from-a-cartridge) works too.
-- A Windows PC with about 2 GB of free RAM and about 6 GB of free disk space. On Linux, follow [these steps](INSTALL.md#on-linux) instead.
+- A Windows PC with about 2 GB of free RAM and at least 7 GB of free disk space. On Linux, follow [these steps](INSTALL.md#on-linux) instead.
 - [Batch CIA 3DS Decryptor](https://gbatemp.net/download/batch-cia-3ds-decryptor.35098/download?version=35152).
 
 > [!IMPORTANT]

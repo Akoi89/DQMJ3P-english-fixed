@@ -18,7 +18,7 @@ What changed in each release, newest first. For the same fixes grouped by type, 
 - Renamed nearly all skill books after the skill they teach, and made each one list every ability.
 - Renamed the "Wake & Bang" family of skills to "Awakened Bang" and so on.
 
-Both patches changed. Redo both and reinstall both CIAs, the base first. If you play from a cartridge with Luma, delete the old folder and build a new one with the new script, or you'll keep seeing the old text.
+Both patches changed. Redo both and reinstall both CIAs, the base first. If you play from a cartridge with Luma, delete the old `luma/titles/00040000001ACB00` folder and build a new one with the new script, or you'll keep seeing the old text.
 
 I've confirmed that it boots and starts a new game on an original 3DS. I also checked about 300 dialogue boxes in an emulator. (v2.24 was a test version and was never released.)
 
