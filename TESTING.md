@@ -1,27 +1,16 @@
-# Test route for the fixed DQMJ3 Professional build
+# Testing guide
 
-Nothing here needs a full playthrough; check the Library first (it opens after your
-first scout), since it proves the most in the least time.
+This page lists the screens worth checking and says which ones nobody has seen yet. You don't need a full playthrough. The Library is the best place to start, because it covers the most text in the least time. It opens after your first scout.
 
-**Back up your save before any of this.** Nothing in the build touches the
-save format, but that is an assumption, not a measurement.
+**Back up your save first.** Older saves have loaded fine in an emulator, but I haven't tried one with v2.25 on a 3DS.
 
-Install steps and file hashes are in the README, not here.
-
-v2.25 is finished and I've looked at about 300 of its dialogue boxes in an emulator. On a real 3DS I've started it and begun a new game, and both went fine. I haven't tried loading a save, naming a monster, the Library, fusion or a race there, so if you do, tell me how it goes.
+I've checked about 300 of v2.25's dialogue boxes in an emulator, along with various menus, a battle and the Library. On an original 3DS, it boots and starts a new game. I haven't tried loading a save, naming a monster, the Library, fusion or a race on hardware, so those are the most useful things to report on.
 
 ## What to report
 
-Note the screen, the exact text, and whether the box clips or wraps, and
-take a screenshot (or a phone photo of the screen): where a line breaks or
-a word is cut is far easier to diagnose from a picture than from a
-description. Post it in [the reports thread](https://github.com/Akoi89/DQMJ3P-english-fixed/issues/3).
+Please include the exact text, where you saw it, and a screenshot or a phone photo of the screen if you can. Post it in [the reports thread](https://github.com/Akoi89/DQMJ3P-english-fixed/issues/3).
 
-The tables below are grouped by where you'll be in the game. A row marked "seen" was
-confirmed on screen during the builds; one marked "never seen" or "not yet seen on
-screen" hasn't been, so your game is the first chance. For every other row a report
-from your own game is worth having too. Don't worry about whether it's already known,
-I'd much rather read the same report twice than miss one.
+The tables are grouped by where you'll be in the game. "Seen" means the screen was checked while I was making one of the versions. "Never seen" or "not yet seen on screen" means it hasn't been, so those reports help the most. Rows with no mark are worth checking too. It's fine if someone has already reported something. I'd rather read the same report twice than miss one.
 
 ## Title screen and which build you have
 

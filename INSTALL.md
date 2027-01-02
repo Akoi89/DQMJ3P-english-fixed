@@ -1,12 +1,12 @@
-# Install guide, the longer version
+# Installation guide
 
-The short walkthrough is in the [README](README.md#install). This page has everything around it.
+The main steps are in the [README](README.md#install). This page covers dumping, Linux, cartridges, updating and troubleshooting.
 
 - [Getting the right dump](#getting-the-right-dump)
 - [Dumping from a cartridge](#dumping-from-a-cartridge)
 - [Patching by hand](#patching-by-hand)
 - [On Linux](#on-linux)
-- [Check both went on](#check-both-went-on)
+- [Verify both patches are installed](#check-both-went-on)
 - [Updating, and backing up your save](#updating-and-backing-up-your-save)
 - [Why a patch gets refused](#why-a-patch-gets-refused)
 - [The text still looks old](#the-text-still-looks-old)
@@ -74,7 +74,7 @@ Dumping doesn't change: pull both titles off the 3DS with GodMode9 as **encrypte
 
 Fair warning on step 4: these patches were built and checked on Windows. The size in step 5 is what tells you whether it worked. If rom-converto won't give you a `.cci` of the right length, both Windows tools run under Wine, and that's the same code path everyone else uses.
 
-## Check both went on
+## <a name="check-both-went-on"></a>Verify both patches are installed
 
 The title menu shows which versions you have. The small box above Continue is the update patch, and the bottom right corner is the base patch.
 
@@ -92,7 +92,7 @@ The update carries the Ver.1.3 content and the executable, including the code fi
 
 ## Updating, and backing up your save
 
-**Back up your save before updating from an older build.** Installing a new build over the old one keeps your save, so there's no need to delete the game first, and deleting it in FBI or the Home Menu can take the save with it. On a 3DS, Checkpoint or JKSM makes the backup. In Azahar or Citra, right click the game, pick Open Save Data Location, and copy that folder somewhere safe.
+**Back up your save before updating from an older version.** Installing a new version over the old one keeps your save, so there's no need to delete the game first, and deleting it in FBI or the Home Menu can take the save with it. On a 3DS, Checkpoint or JKSM makes the backup. In Azahar or Citra, right click the game, pick Open Save Data Location, and copy that folder somewhere safe.
 
 Redo both patches on your Japanese files and install both CIAs again, the base first. The base CIA stayed the same from v2.21 to v2.23, but v2.25 changes it, so don't skip it this time.
 
@@ -117,9 +117,9 @@ If you made a Luma folder, it shows the old text over both CIAs, so delete it, b
 
 ## The text still looks old
 
-**On an emulator, if the names still look old after installing both CIAs:** right click the game in Azahar or Citra and pick Open Mods Location. A `romfs` folder in there overrides the game's data files with whatever it contains, and it beats anything you install as a CIA, so reinstalling will never help. Rename it to `romfs_off` and boot again. It replaces data files only, not the executable, so you can end up running this patch's code with the old translation's text: monster names appear in battle the way this build added them, but they're the old names. Found by Retho on Discord.
+**On an emulator, if the names still look old after installing both CIAs:** right click the game in Azahar or Citra and pick Open Mods Location. A `romfs` folder in there overrides the game's data files with whatever it contains, and it beats anything you install as a CIA, so reinstalling will never help. Rename it to `romfs_off` and boot again. It replaces data files only, not the executable, so you can end up running this patch's code with the old translation's text: monster names appear in battle the way this patch added them, but they're the old names. Found by Retho on Discord.
 
-**The same override exists elsewhere.** On Android, Azahar keeps it in its user folder under `load/mods/00040000001ACB00/`. On a real 3DS with Luma, it's `/luma/titles/00040000001ACB00/romfs` on the SD card, and Luma loads it whenever game patching is on. If an old translation's files are in either place, rename the folder the same way. The title menu tells you which is happening: if the box and the corner say this build's version but the text is still old, something is overriding it.
+**The same override exists elsewhere.** On Android, Azahar keeps it in its user folder under `load/mods/00040000001ACB00/`. On a real 3DS with Luma, it's `/luma/titles/00040000001ACB00/romfs` on the SD card, and Luma loads it whenever game patching is on. If an old translation's files are in either place, rename the folder the same way. The title menu tells you which is happening: if the box and the corner say this patch's version but the text is still old, something is overriding it.
 
 ## Playing on the cartridge itself (Luma)
 
@@ -144,13 +144,13 @@ One tester has played v2.22 this way on a real cartridge, with the installed Eng
    ```
 
    It should end with "DONE: 907 files and code.ips, all checked." and leave you a folder called `DQMJ3P_luma`.
-4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation or an older version of this build, rename or delete it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
+4. If your SD card already has a `luma/titles/00040000001ACB00` folder, from an older translation or an older version of this patch, rename or delete it. Then copy the `luma` folder from inside `DQMJ3P_luma` to the root of the card. If there's already a `luma` folder there, merge them, don't replace it.
 5. With the 3DS off, hold SELECT and power on. In the Luma menu turn on "Enable game patching", then save and continue.
 6. Start the game from the cartridge's icon on the HOME Menu. The title menu should say "EN 2.25" in the box above Continue and "base EN 2.25" in the bottom right corner. The corner line comes from the folder you just copied.
 
 **To undo it**, delete `luma/titles/00040000001ACB00` from the SD card. While that folder is there, it also applies to the installed English copy. When a release changes the patches, as v2.25 does, delete the folder, redo both patches on the PC, install the new update CIA, build the folder again with that release's script and copy it to the card, or you'll keep seeing the old text.
 
-**Don't add the DQMJ3P Online patch for the installed game to this folder.** Both use a file called `code.ips` in the same place, so putting theirs in wipes out this build's code fixes, like the longer names in menus and battle. Lurpigi has made a file for the cartridge that has both, but so far it's for a folder built with v2.23. If you want to play online with v2.25, play the installed English copy instead: rename the `00040000001ACB00` folder this script made, then follow their guide.
+**Don't add the DQMJ3P Online patch for the installed game to this folder.** Both use a file called `code.ips` in the same place, so putting theirs in wipes out this patch's code fixes, like the longer names in menus and battle. Lurpigi has made a file for the cartridge that has both, but so far it's for a folder built with v2.23. If you want to play online with v2.25, play the installed English copy instead: rename the `00040000001ACB00` folder this script made, then follow their guide.
 
 Please don't share the `DQMJ3P_luma` folder. It's made of game files. The script itself holds none: it reads your two CIAs, checks them against the hashes in the README, and copies out what the translation changed, plus the patch's own changes to the game's code.
 
@@ -161,11 +161,11 @@ Online content isn't part of this patch: online battles, the Wi-Fi Square shop, 
 **[DQMJ3P Online](https://github.com/Lurpigi/DQMJ3P-Online),** by Lurpigi, is a beta with replacement servers for Wi-Fi battles, the G-Cup, the Grand Prix, present codes and the coin shop.
 
 - Follow its setup guide, and report online problems to that project.
-- With the two CIAs installed, use the files marked English Fixed 2.21. They were made for v2.21 to v2.23, and I compared them with v2.25 too: they don't touch any of this build's code fixes. I haven't played online with it.
+- With the two CIAs installed, use the files marked English Fixed 2.21. They were made for v2.21 to v2.23, and I compared them with v2.25 too: they don't touch any of this patch's code fixes. I haven't played online with it.
 - Pick the one for your system, because the Azahar file can crash a real 3DS.
 - Don't put those files in the [Luma cartridge folder](#playing-on-the-cartridge-itself-luma).
 
 **[Anthony's plugin](https://github.com/Anthcny144/DQMJ3P-unobtainable-content)** unlocks the discontinued content on your own system, without a server, on a modded 3DS with the Luma plugin loader or on Azahar. I haven't checked whether it works alongside DQMJ3P Online.
 
-- The plugin's page lists this patch as compatible. This build changes 220 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, the title over the naming keyboard, the Reactor's heading, the Summary's chapter list, and the title menu's version box.
+- The plugin's page lists this patch as compatible. This patch changes 220 words of the update's code: the keyboard tab, the name buffers, the keyboard limits, one built-in prefix, one default greeting, the routines that write a wild monster's name for battle, the Set AI list, the Quick Fusion Filters list, the title over the naming keyboard, the Reactor's heading, the Summary's chapter list, and the title menu's version box.
 - I checked all nine addresses the plugin uses (five hooks, four version probes). Every one still holds the stock instructions. The nearest changed word is about 400 bytes away, in a different function, so the two should coexist. I haven't run them together.

@@ -1989,7 +1989,8 @@ Status header draw that field, not the species table. Two writers fill it when
 wild monsters spawn, `0x1d068c` for one record and `0x1d1a70` for a range, and
 both measured the species name and, if it would not fit, skipped the copy and
 left the field empty. Japanese species names fit. 438 of the 880 don't, so
-every one of those drew nothing. The duplicate labeler `0x1d003c` then appends
+every one of those drew nothing. (438 counts the v2.5 names; with the 2021 patch's own
+names it was 408.) The duplicate labeler `0x1d003c` then appends
 `suffixA` to `suffixH` from `LayoutMessage.mes` to each record whose name
 matches another's, and skipped for the same reason; empty plus "A" is "A",
 which is exactly what the report's screenshots show.

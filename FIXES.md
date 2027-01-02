@@ -1,28 +1,25 @@
-# What this build fixes, in detail
+# Full list of fixes
 
-Everything this build changes compared with the Joker 3 Translation Team's 2021-05-30 translation, grouped by what you'd notice on screen.
+Changes from the 2021-05-30 English patch, grouped by type.
 
-[Crashes](#crashes-and-stuck-prompts) · [Wrong text](#text-that-said-the-wrong-thing) · [Spelling and names](#spelling-and-one-name-for-one-thing) · [Text that didn't fit](#text-that-didnt-fit-its-box) · [Names cut short](#names-cut-short) · [Untranslated Japanese](#japanese-that-was-never-translated) · [Voices](#characters-that-all-sounded-the-same) · [Smaller things](#smaller-things)
+[Crashes and prompts](#crashes-and-stuck-prompts) · [Mistranslations](#text-that-said-the-wrong-thing) · [Spelling and terminology](#spelling-and-one-name-for-one-thing) · [Text overflow](#text-that-didnt-fit-its-box) · [Truncated names](#names-cut-short) · [Previously untranslated text](#japanese-that-was-never-translated) · [Character dialogue](#characters-that-all-sounded-the-same) · [Other fixes](#smaller-things)
 
-Looking for something else? [RELEASE_NOTES.md](RELEASE_NOTES.md) has the version history, [CODE_PATCH_NOTES.md](CODE_PATCH_NOTES.md) has the executable changes for anyone porting them, and [BUILD_NOTES.md](BUILD_NOTES.md) has the checks.
+The [changelog](RELEASE_NOTES.md) covers each release. The technical side is in [BUILD_NOTES.md](BUILD_NOTES.md) and [CODE_PATCH_NOTES.md](CODE_PATCH_NOTES.md).
 
-## Crashes and stuck prompts
+## <a name="crashes-and-stuck-prompts"></a>Crashes and broken prompts
 
 - **The font crash at The Core.** The original patch's broken font crashed the game for some players at the cutscene after the Break Archdemon boss. Both CIAs carry a corrected font from Lurpigi's Italian project. It matches the Japanese font layout and loses no glyph, and every character the game's text uses now exists in both fonts.
-- **Yes/no prompts that closed before you could answer.** Five prompts had lost the code that shows the choice. Two of them were the Rank 2 and 3 star Speed Road prompts (the second conduit in the Incarnus realm), and because they closed on their own, you were locked out of the later races. All five wait for your answer now. A few system lines with the wrong window style match the Japanese too.
-- **Hidden chests that crashed the game.** Opening one crashed the game partway through the item's name when that name was exactly 18 characters long.
-  - The four items were Memoirs of a Witch, Mythical Beast Fur, Ring of Protection and Δ Chimaera's Heart (now called Evil Chimaera's Soul).
-  - The game cuts that pop-up at 31 characters, and with those names the cut landed in the middle of a hidden colour code. My own v2.14 cleanup of stray spaces in item names is what brought the four names to 18.
-  - The pop-up now reads "Inside the Stealth Box, you found (item)!" and nothing in it can be cut. Item names over 19 characters, which used to be cut short there, show in full.
-  - Reported by isanthraxbayad (Grim Tundra) and Bothenheim (Darkiron Bastille).
+- **Yes/no prompts that closed before you could answer.** Five prompts had lost the code that shows the choice. Two of them were the Rank 2 and 3 star Speed Road prompts (the second conduit in the Incarnus realm), and because they closed on their own, they locked you out of the later races. All five wait for your answer now. A few system lines with the wrong window style match the Japanese too.
 
-The chest and transfer crashes reported in 2021 were already fixed in the 2021-05-30 build this starts from.
+The chest and transfer crashes reported in 2021 were already fixed in the 2021-05-30 patch this starts from.
 
-## Text that said the wrong thing
+Versions v2.14 to v2.16 of this patch had a crash of their own, which v2.17 fixed. I'd removed stray spaces from item names, and after that, opening a hidden chest crashed the game if it held Memoirs of a Witch, Mythical Beast Fur, Ring of Protection or Δ Chimaera's Heart (now called Evil Chimaera's Soul). Reported by isanthraxbayad (Grim Tundra) and Bothenheim (Darkiron Bastille).
 
-The first full pass compared 12,563 translated strings with the Japanese for meaning and corrected 1,573. Later passes read the short interface text, re-read every line the first pass had left alone, checked every quest and hint line, and read the story and event lines again. After those I did one more full pass for v2.25, and it has [its own list](#the-full-re-read-v225) below.
+## <a name="text-that-said-the-wrong-thing"></a>Mistranslations
 
-### Stories told backwards or invented
+The first full comparison covered 12,563 translated lines and corrected 1,573. Later ones covered the short interface text, the quests and hints, and the story and event lines again. For v2.25 I compared everything again, and [those changes](#the-full-re-read-v225) are listed below.
+
+### <a name="stories-told-backwards-or-invented"></a>Bestiary and story text
 
 - The Liquid Metal King's bestiary entry had slimes forming the king. In the Japanese, the king's drops become slimes.
 - A monster was given its power "by demons in exchange for blood sacrifice". The Japanese says it trained hard.
@@ -30,7 +27,7 @@ The first full pass compared 12,563 translated strings with the Japanese for mea
 - The hero's identity reveal was told backwards.
 - A boss's altar of sacrifice had become kneeling before a "new master" the Japanese never mentions.
 
-### Directions and hints that sent you the wrong way
+### <a name="directions-and-hints-that-sent-you-the-wrong-way"></a>Directions and hints
 
 A check of every quest, hint, tutorial, signpost, shop and NPC guidance line found 125 that said something the Japanese doesn't: a place, a direction, a container, a quantity or a condition. The other passes found more like them.
 
@@ -39,25 +36,24 @@ A check of every quest, hint, tutorial, signpost, shop and NPC guidance line fou
 - Ace never told you to go and rescue the King from Glutton's Keep.
 - The two mine puzzle hints now say clockwise and counterclockwise.
 
-### Descriptions with the wrong effect
+### <a name="descriptions-with-the-wrong-effect"></a>Skill, trait and trophy descriptions
 
 - Sizz spell descriptions said "Fire" damage. They deal Light.
 - A regeneration spell was described as an instant full heal.
 - A trait that gives strong Ice resistance was said to increase Ice damage.
 - Nineteen counter traits had the attacker and target swapped.
 - Party Change swaps the opponent's party, not yours.
-- 54 trophy conditions were one short: "more than 100" where the Japanese means 100 or more.
+- 54 trophy conditions were off by one: "more than 100" where the Japanese means 100 or more.
 
-### Menus that said the opposite of what they do
+### <a name="menus-that-said-the-opposite-of-what-they-do"></a>Menus and warnings
 
-- The Gold Bank's Deposit and Pocket labels were swapped.
 - Two SD card warnings said not to turn the system on. They mean off.
 - A yes/no prompt that gives your books away read as if you'd get them back.
 - A StreetPass warning said saving makes your monsters vanish. They vanish if you don't save.
 - The status "cannot be revived" read "Cant Breath".
 - The Masters GP explainer warned how experienced the other masters are. The Japanese tells beginners not to worry.
 
-### Names and numbers in the wrong spot
+### <a name="names-and-numbers-in-the-wrong-spot"></a>Names and numbers in the wrong order
 
 The game fills names and numbers into a sentence in a fixed order, and some lines had them the wrong way round.
 
@@ -66,16 +62,16 @@ The game fills names and numbers into a sentence in a fixed order, and some line
 - A MAP Disc quest reward read "found 1000 xGold." It says "received 1000 Gold." now.
 - Three pedestal devices promised their power to the monster and asked you to bring the Light Orb. All six pedestal texts share one wording now, and fit their box.
 
-### Who did what, and who is who
+### <a name="who-did-what-and-who-is-who"></a>Pronouns and speakers
 
 - 28 of your partner's reports said you had scouted, failed or found something when the partner was the one who did.
 - The King called Lucia "he" twice.
 - Tiko and Kukuri were called "he" in places, though the game's own monster pages call them both girls.
 - The enemy Mother was "mom".
 
-### The full re-read (v2.25)
+### <a name="the-full-re-read-v225"></a>Second full comparison (v2.25)
 
-I went through the whole text against the Japanese once more and changed about 4,800 lines. The ones you're most likely to notice:
+I compared the whole English script with the Japanese again and changed about 4,800 lines. The ones you're most likely to notice:
 
 - **A question the wrong way round.** Early in the game you were asked "Are you sure you do not want to..." when Yes meant you did want to.
 - **Fusion help.** The fusion screen said inherited skills lose an extra point, which they don't, and never said the ones you leave out can become Books.
@@ -88,7 +84,7 @@ I went through the whole text against the Japanese once more and changed about 4
 - **Racers.** The computer racers in the Great Riders Cup had Japanese names in every earlier version. They're in English now.
 - **The altar.** Two people sent you to an altar in the center of their town. It's at the back.
 
-## Spelling, and one name for one thing
+## <a name="spelling-and-one-name-for-one-thing"></a>Spelling and terminology
 
 All of the text was proofread:
 
@@ -99,7 +95,7 @@ All of the text was proofread:
 | Menus, tutorials, battle, race and diary text | 1,614 | 122 |
 | Helpful Tips | all | 36 |
 
-The three event names are written without an apostrophe now (Riders Cup, Masters GP, Challengers GP), and Rainbow Fromage is spelled the way the bestiary spells it. Guard and break traits are told apart, and the Crack ranks follow the same ladder as every other family. Names with typos in them are fixed too: "Sramp of Blastguard", "Stubborness", "Amulet of Clensing", "Shepard's Book", "Pusugon the Monsterous", "Heavens Thunder" without its apostrophe, and "A Dark, Cold, Place..." with its stray comma.
+The three event names are written without an apostrophe now (Riders Cup, Masters GP, Challengers GP), and Rainbow Fromage is spelled the way the bestiary spells it. Guard and break traits have different names now, and the Crack ranks follow the same ladder as every other family. Names with typos in them are fixed too: "Sramp of Blastguard", "Stubborness", "Amulet of Clensing", "Shepard's Book", "Pusugon the Monsterous", "Heavens Thunder" without its apostrophe, and "A Dark, Cold, Place..." with its stray comma.
 
 ### Monster names
 
@@ -109,7 +105,7 @@ The three event names are written without an apostrophe now (Riders Cup, Masters
   - The others were Scout-Q #9, #12 and #16, the title for finishing the Library (Monster Maniac), the Rainbow Fromage brothers in Wood Park, the medal rewards and a few more.
   - Scout-Q #11's hint still said to synthesize "4 Prism Pussies", the 2021 name. It says 4 Kaleidocats now.
   - The five Broken monster souls follow their monsters, so "Δ Chimaera's Heart" is Evil Chimaera's Soul, and the other four match the same way.
-  - The build now checks that the old names don't come back. Reported by isanthraxbayad.
+  - Reported by isanthraxbayad.
 - **Freshia.** The queen's base form, one line about her and one menu string said "Freisha". It's Freshia everywhere now.
 - **A late-game monster's name.** The 2021 text gave it a pun that matched the rest of its family, and when I changed it in v2.5 it no longer matched them, which showed in one line of dialogue. It's back to the 2021 name everywhere: the monster's name, its name tag, the cutscenes, the story lines and the bestiary. A different monster nearby keeps its name. The last monster in the family had its name cut off partway in battle, so it fights under a shorter one and keeps the full name in the Library. Reported by hawkEyeDguY.
 - **Monsters that aren't in the game.** Library descriptions called Ultra Slime "Slamen Rider", Nemeslime "Slamen Dark", Slider Girl "Slamen Rider Girl" and Nelgel "Negel". They use the real names now.
@@ -165,7 +161,7 @@ Some things just needed one name:
 - Present Code, G-Cup, Network Coins and Wi-Fi Square each have one name, and SpotPass and StreetPass are spelled Nintendo's way.
 - Names the dialogue spelled two ways match the tables (Nochoro, Tiko, Lenate, Theresa, Mt. Elpis, Don Mole, Darkiron Bastille and more).
 
-## Text that didn't fit its box
+## <a name="text-that-didnt-fit-its-box"></a>Text overflow
 
 The game doesn't word wrap and doesn't shrink text. A line wider than its box is cut in the middle of a word, and a line past the bottom is drawn outside the box, over whatever is underneath. Every string is now measured against the box that draws it.
 
@@ -211,11 +207,11 @@ The game doesn't word wrap and doesn't shrink text. A line wider than its box is
 
 Two more v2.25 changes from the same reports: the Library's "ABC" sort says "JP Name", since that list follows the Japanese names, and trait descriptions that said "Chance to use" say "Has a chance to use", like the rest. Thanks to GoblinGuide for the reports.
 
-## Names cut short
+## <a name="names-cut-short"></a>Truncated names
 
 ### In battle
 
-- **Wild monsters with no name.** A species name longer than 11 characters was left out entirely, so 438 of the 880 species had no battle name, only the "A" or "B" that marks one of a pair. Long names are cut to fit now ("Halberdsaur", or "Halberdsa A" and "Halberdsa B" for a pair). The keyboard that names a monster you scout offers the whole species name instead of its first two letters. Reported by are-gar on GitHub.
+- **Wild monsters with no name.** A species name longer than 11 characters was left out entirely, so 408 of the 880 species in the 2021 patch had no battle name, only the "A" or "B" that marks one of a pair. Long names are cut to fit now ("Halberdsaur", or "Halberdsa A" and "Halberdsa B" for a pair). The keyboard that names a monster you scout offers the whole species name instead of its first two letters. Reported by are-gar on GitHub.
 - **Boss names.** A monster in battle shows only the first 11 letters of its name, and the full titles I gave the bosses in v2.5 were longer. Boss fights showed "Bundold, th", "Cunning Kin", "Psaro the M", "Emperor Win" or "Leonyx the ". Reported by isanthraxbayad.
   - The main bosses now fight under names that fit: Bundold, Azamook, Itaburu and Boshock; Zoma, Death Psaro, Nimzo, Mortamor and Corvus; Emp Windeo, Emp Freshia, Emp Ackle and Emp Gaogaya; Leonyx, Léon, Slon, Kon, Bjørn, Capt. Crow, Madul Djinn, Madul Marid, I. Guardian, Gatekeeper, Black Drake and Robo Slime.
   - Most bosses fight as a separate copy of their monster, so the Library keeps the full title ("Bundold, the Thief"). Leonyx, the four emperors, Léon, Slon and Kon have only one entry, so the Library shows the short name too.
@@ -240,6 +236,7 @@ These show in full now:
 | Abilities | the Teaches list, Library > Abilities, a monster's skill pages on the status and battle Swap screens, the field ability menu, the Ride Fuse screen, the Allocate Skill Points Info window, the Set AI list | 18 | "Giga Essence Extra", "Combustive Rending" |
 | Abilities | the skill-point hint under the counter | 10 | "Venom Brea" |
 
+- **Hidden chests.** The pop-up used to cut item names over 19 characters. It now reads "Inside the Stealth Box, you found (item)!" and shows the whole name.
 - **Quick Fusion Filters.** Each row shows two parents, and only the second was cut. It shows whole now, up to the longest species name. Reported by ProgramerGamer and isanthraxbayad. One very long monster name is also a little shorter in the monster list so it fits that row, and stays as it was in dialogue.
 - **The rename keyboard** took 8 characters while a default name holds 11, so pressing OK on a long name cut it to 8. It takes 11 now.
 - **Fused monsters.** The name read "合体Qu", with a Japanese prefix in front. It's the name alone now.
@@ -252,7 +249,7 @@ These show in full now:
 - **Short labels.** Counting those two, nine labels that were too wide read Pwr, Acc, Plan, Speed, Sp., Rwd, Trait, W/L and "# Traits" now. The Wi-Fi ranking's "Score" is W/L because the Japanese means a win and loss record.
 - **Area map.** Center Building, Power Plant, Secret Base and Incarnus Village were wider than their name tags, so the last letter or two dropped under the tag ("Center Buildin", "Power Pla"). The tags are wider now, and the names stay as they are everywhere else.
 
-## Japanese that was never translated
+## <a name="japanese-that-was-never-translated"></a>Previously untranslated text
 
 - **167 untranslated strings** are translated.
 - **101 UI textures and 60 layout text panes** are English, along with the boot notice and the home screen title.
@@ -266,9 +263,9 @@ These show in full now:
 - **Japanese punctuation.** 12 strings use English punctuation now, and 53 with a wide Japanese space have a normal one.
 - **The crystal icon**, which the 2021 patch had swapped for a character no font has, is back in the three strings that show it.
 
-## Characters that all sounded the same
+## <a name="characters-that-all-sounded-the-same"></a>Character dialogue
 
-The Japanese gives its characters their own way of talking, and the 2021 English mostly wrote everyone the same. The voices are back without changing what anyone says.
+In Japanese, many characters have their own way of talking, and the 2021 English mostly lost it. I rewrote their lines to bring it back, without changing what anyone says.
 
 | Who | How they talk now |
 |---|---|
@@ -285,7 +282,7 @@ The Japanese gives its characters their own way of talking, and the 2021 English
 - **The swearing.** The 2021 English added swearing the Japanese doesn't have ("bastard" for a plain "you!", "damn" and worse). Those lines say "curse you", "scoundrel", "blast it" or "heck" now, matched to how strong the Japanese is.
 - **The made-up laughs.** On about 25 lines someone laughed where the Japanese doesn't ("Gwahaha, welcome!" from the Dragonlord), and those laughs are gone. Where the Japanese is only a scoff, the English says "Hmph" instead of "Heh heh heh", and Toto's one real laugh is back on the page where he laughs.
 
-## Smaller things
+## <a name="smaller-things"></a>Other fixes
 
 ### Menus and screens
 
