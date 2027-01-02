@@ -1,6 +1,6 @@
 # Dragon Quest Monsters: Joker 3 Professional - English Patch
 
-I maintain this updated version of the 2021 English fan translation of Dragon Quest Monsters: Joker 3 Professional (3DS), and many of its recent fixes came from player reports.
+This is an updated version of the 2021 English fan translation of Dragon Quest Monsters: Joker 3 Professional for the Nintendo 3DS. Many of the recent fixes came from player reports.
 
 It fixes a cutscene crash and five broken prompts, two of which locked you out of the later Speed Road races. It also restores wild monsters' names in battle, corrects thousands of translation errors, translates text that was still in Japanese and lets the Nochoros say "cho" again.
 
@@ -19,17 +19,17 @@ The original English translation is the work of the Joker 3 Translation Team. Yo
 
 <table>
   <tr><th>2021 patch</th><th>This version</th></tr>
-  <tr><td colspan="2">Wild monsters with no name, and Japanese for the round and battle speed</td></tr>
+  <tr><td colspan="2">Missing monster names and untranslated battle text</td></tr>
   <tr>
     <td><img src="images/battle-2021.png" width="400" alt="Two wild Halberdsaurs labelled only A and B, with the round counter and battle speed in Japanese"></td>
     <td><img src="images/battle-now.png" width="400" alt="The same battle with the monsters labelled Halberdsa A and Halberdsa B, and the round counter and battle speed in English"></td>
   </tr>
-  <tr><td colspan="2">Resistance values running over each other</td></tr>
+  <tr><td colspan="2">Overlapping resistance values</td></tr>
   <tr>
     <td><img src="images/resistances-2021.png" width="400" alt="A Resistances page where words like Normal and Nullify wrap and overlap"></td>
     <td><img src="images/resistances-now.png" width="400" alt="The same page with each resistance on one line"></td>
   </tr>
-  <tr><td colspan="2">Descriptions broken in the middle of a word</td></tr>
+  <tr><td colspan="2">Words split across two lines</td></tr>
   <tr>
     <td><img src="images/ability-2021.png" width="400" alt="An ability description that splits the word Deals across two lines, with Japanese under the monster list"></td>
     <td><img src="images/ability-now.png" width="400" alt="The same description with whole words on each line, and etc. under the monster list"></td>
@@ -39,7 +39,7 @@ The original English translation is the work of the Joker 3 Translation Team. Yo
     <td><img src="images/item-names-2021.png" width="320" alt="A material list with names such as Beast's Leathe and Werebeast Leat"></td>
     <td><img src="images/item-names-now.png" width="320" alt="The same list with the full item names"></td>
   </tr>
-  <tr><td colspan="2">Missing keys on the kanji page</td></tr>
+  <tr><td colspan="2">Missing kanji keys</td></tr>
   <tr>
     <td><img src="images/keyboard-2021.png" width="320" alt="A kanji keyboard page where the letters of the word Round take up five keys"></td>
     <td><img src="images/keyboard-now.png" width="320" alt="The same page with every kanji in place"></td>
@@ -170,7 +170,7 @@ These are the patches and the CIAs they should produce. The CIAs aren't distribu
 
 ## Credits
 
-The translation is the Joker 3 Translation Team's work (team lead Z6n4; the GBAtemp Joker 3 project). This version starts from the 2021-05-30 Professional patch posted on the woodus.com forum, which used the team's text without their full consent, so the team is credited as the authors of every line this version didn't write.
+The original English translation is the work of the Joker 3 Translation Team, led by Z6n4 (the GBAtemp Joker 3 project). This version is based on the Professional patch posted on the woodus.com forum on 30 May 2021, which used the team's text without their full consent. Full credit for the original translation, including every line this version hasn't changed, belongs to the team.
 
 - **Updated version:** Akoi89
 - **Font fix:** Lurpigi

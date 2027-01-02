@@ -141,4 +141,4 @@ There are two xdelta patches, one for the Japanese base game and one for its Ver
 
 ## Credits
 
-The translation is the Joker 3 Translation Team's work (team lead Z6n4; the GBAtemp Joker 3 project). This version starts from the 2021-05-30 Professional patch posted on the woodus.com forum, which used the team's text without their full consent, so the team is credited as the authors of every line this version didn't write. The [README](README.md#credits) has the full credits and how AI was used.
+The original English translation is the work of the Joker 3 Translation Team, led by Z6n4 (the GBAtemp Joker 3 project). This version is based on the Professional patch posted on the woodus.com forum on 30 May 2021, which used the team's text without their full consent. Full credit for the original translation, including every line this version hasn't changed, belongs to the team. The [README](README.md#credits) has the full credits and how AI was used.
