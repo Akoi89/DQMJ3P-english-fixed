@@ -2,11 +2,15 @@
 
 The 2021 English fan translation of DQM Joker 3 Professional (3DS), rebuilt with its defects fixed. You get two patches for your own copy of the Japanese game. The translation is the Joker 3 Translation Team's; this build only fixes what was broken in it.
 
-### [⬇ Download v2.25](https://github.com/Akoi89/DQMJ3P-english-fixed/releases/latest)
+### [⬇ Download version 2.25](https://github.com/Akoi89/DQMJ3P-english-fixed/releases/latest)
+
+Take `DQMJ3P-english-fixed-patches-v2.25.zip`. The [steps](#applying-the-patches) are below.
 
 <p>
+  <img src="images/title.png" width="400" alt="The Dragon Quest Monsters Joker 3 Professional title screen">
+  <img src="images/dialogue.png" width="400" alt="A green Fondude at a market stall in Wood Park explaining how fusing two Rainbow Fromages mixes their colors, in English">
+  <img src="images/battle.png" width="400" alt="A wild Slime at the start of a battle in Silent Meadows">
   <img src="images/reactor.png" width="400" alt="The Reactor scanning a Slime Knight, with its skills and item drops in English">
-  <img src="images/monster-info.png" width="400" alt="A Slime's Basic Info page, with its stats and traits in English">
 </p>
 
 ## What's fixed
@@ -16,6 +20,7 @@ The 2021 English fan translation of DQM Joker 3 Professional (3DS), rebuilt with
 - **Spelling and names.** Monsters, skills, items and places are called the same thing everywhere.
 - **Text that didn't fit its box.** Lines no longer get chopped off partway through a word or drawn outside the box.
 - **Names cut short** in menus, in the Library, on the naming keyboard and in battle. A monster's own name still stops at 11 letters.
+- **The keyboard's kanji page.** The 2021 patch had English words on some of its keys. Every key matches the Japanese game again, so you should be able to type codes that need those characters. I haven't tried a real one yet.
 - **Japanese that was never translated,** including menus, tips, signs and textures.
 
 The [release notes](RELEASE_NOTES.md) say what each version changed, and [FIXES.md](FIXES.md) lists every fix in detail.
@@ -36,9 +41,9 @@ Already playing an older build? Read [Updating](#updating-from-an-older-version)
 
 1. In GodMode9, dump the game and the update to CIA with **no decrypt and no trim**. If it offers Build CIA (legit) and Build CIA (standard), pick **legit**. If you already have both as **encrypted** `.cia` files, skip this step, and don't install and dump them again first. [Where to find them in GodMode9](INSTALL.md#getting-the-right-dump)
 2. Copy both to your PC and check their sizes. The game must be 1,591,612,416 bytes and the update 15,725,568 bytes (right click, Properties, the Size line). If either is different, stop and see [Why a patch gets refused](INSTALL.md#why-a-patch-gets-refused).
-3. Extract Batch CIA 3DS Decryptor to a new folder and put the two CIAs in it. Rename them to `game.cia` and `update.cia`.
+3. Extract Batch CIA 3DS Decryptor to a new folder with a short path, like `C:\dqm`, and put the two CIAs in it. Rename them to `game.cia` and `update.cia`.
 4. Run `Batch CIA 3DS Decryptor.bat`. It takes a while on the game. You should end up with `game-decrypted.cci` and `update (Patch)-decrypted.cia`.
-5. Download the patches zip, listed under Assets on the [latest release](https://github.com/Akoi89/DQMJ3P-english-fixed/releases/latest), and extract it to another new folder.
+5. Download `DQMJ3P-english-fixed-patches-v2.25.zip`, listed under Assets on the [latest release](https://github.com/Akoi89/DQMJ3P-english-fixed/releases/latest), and extract it to another new folder with a short path, like `C:\dqm-patch`.
 6. Copy the two decrypted files into that folder, select both, and drag them onto `apply_patches.bat`. It makes `DQMJ3P-base-fixed-0.1.0.cia` and `DQMJ3P-update-fixed-3.4.0.cia`, and the window says Done when both worked. To be sure, compare them with the [hashes](#file-sizes-and-hashes).
 7. Copy both new CIAs to your SD card. With the installed game, that takes about 3.3 GB of free space.
 8. Open FBI, go to SD, and install **the base first, then the update**. You need both; with only one you get a mix of old and new text.
@@ -49,7 +54,10 @@ Thanks to oho, who wrote the original steps out on Discord.
 ## <a name="why-it-usually-goes-wrong"></a>If something goes wrong
 
 - **"Checksum mismatch", or the patch is refused:** go back to how you dumped, then see [Why a patch gets refused](INSTALL.md#why-a-patch-gets-refused). There's a script there that checks your decrypted game file.
+- **"File open failed":** the patcher can't find a file, usually because its folders and name add up to more than about 260 characters. Move everything to a folder with a short path, like `C:\dqm-patch`, and run it again. If it still fails, check that no file is missing. The window also blames your dump, but that isn't the cause of this error.
 - **The menu says 2.25 in both places but the text or names still look old:** an old [mods or Luma folder](INSTALL.md#the-text-still-looks-old) is covering the new files.
+
+The [install guide](INSTALL.md) has the rest. If you're stuck, open an [issue](https://github.com/Akoi89/DQMJ3P-english-fixed/issues) and tell me where your files came from and what the window or FBI said.
 
 ## Updating from an older version
 
@@ -76,7 +84,10 @@ v2.25 changes the base CIA too, so don't skip it. If you made a Luma folder with
 
 ## Testing and reports
 
-v2.25 starts on a real 3DS and a new game begins fine. The rest of my testing was in an emulator, and [TESTING.md](TESTING.md) lists the screens nobody has checked yet. The v2.25 Luma folder for the cartridge hasn't been on a real 3DS yet either.
+- **On a real 3DS:** v2.25 starts, and a new game begins fine. I haven't loaded an older save or played further on one yet.
+- **In an emulator:** about 300 dialogue boxes, plus menus, a battle and the Library. That's a sample; I checked most of the changed lines in the files only.
+- **On the files:** every translated line was read against the Japanese, and the lines are measured against the boxes they appear in.
+- **Not tried yet:** the v2.25 Luma folder for the cartridge on a real 3DS, typing in a real code, and a full playthrough of v2.25. [TESTING.md](TESTING.md) lists the screens nobody has checked.
 
 Found something? Note the exact text and which screen, and post it in [the reports thread](https://github.com/Akoi89/DQMJ3P-english-fixed/issues/3). Don't worry about whether it's already known, I'd much rather read the same report twice than miss one.
 
@@ -109,11 +120,13 @@ The patches, and what they should produce. The CIAs aren't distributed; the hash
 
 ## Credits
 
-The translation is the Joker 3 Translation Team's work (team lead Z6n4; the GBAtemp Joker 3 project). This rebuild starts from the 2021-05-30 Professional patch posted on the woodus.com forum, which used the team's text without their full consent, so the team is credited as the authors of every line it didn't write.
+The translation is the Joker 3 Translation Team's work (team lead Z6n4; the GBAtemp Joker 3 project). This rebuild starts from the 2021-05-30 Professional patch posted on the woodus.com forum, which used the team's text without their full consent, so the team is credited as the authors of every line this rebuild didn't write.
 
 - The font fix is Lurpigi's.
 - The click by click walkthrough is oho's.
 - Fifteen UI textures are reused from Team Incarnus's French patch where they had already drawn English.
 - A number of these fixes began as Retho's reports on Discord, including Great Godbird's name and the skill set whose name sent me back to check every other one against the official releases.
 
-The fixes were made with Claude (Anthropic) doing the reading, measuring and scripting. Every wording decision was reviewed and every change checked against the shipped files. This rebuild only fixes what was broken; it doesn't claim the translation.
+The tooling was written with LLM assistance (Claude, through Claude Code). Claude also did the reading against the Japanese, the measuring and the scripting behind the fixes. Every wording decision was reviewed and every change checked against the shipped files. This rebuild only fixes what was broken; it doesn't claim the translation.
+
+This is a free fan project. It isn't affiliated with or endorsed by Square Enix or Nintendo. You need your own copy of the game, and no game files are included. Dragon Quest is a trademark of Square Enix.

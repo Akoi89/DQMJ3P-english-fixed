@@ -101,6 +101,7 @@ If you made a Luma folder, it shows the old text over both CIAs, so delete it, b
 ## Why a patch gets refused
 
 - **It's usually the dump.** If it stops with a checksum mismatch, go back to how you dumped. Both have to be encrypted dumps decrypted on the PC, not decrypted or trimmed by GodMode9.
+- **"File open failed" usually means the path is too long, not that your dump is bad.** The patcher can't open a file when its folders and filename add up to more than about 260 characters. Move everything to a folder like `C:\dqm-patch`, shorten long filenames, and run it again. If it still fails, a file is missing: extract the patches zip again and check that both decrypted files are there.
 - **The base is the file people get wrong.** If yours isn't 1,591,612,416 bytes it's a repack or a build with the update already merged in, and no patch can bridge that. There is only one correct Japanese base. A cartridge dump made as [described above](#dumping-from-a-cartridge) comes out at this same size, so if yours came from a cartridge and the size is off, run the checker below before giving up.
 - **Not sure your base dump is right?** [`tools/DQMJ3P_source_check.ps1`](tools/DQMJ3P_source_check.ps1) in the GitHub repo reads your decrypted `.cci` and ends with VERDICT: MATCH, or says which part of the file differs. It doesn't change or send anything. Put it next to the `.cci`, click the folder's address bar in Explorer, type powershell and press Enter, and run:
 
